@@ -75,11 +75,11 @@ class Line:
 
     async def measure(self, a, b):
         """The distance of two neighbours by reading b, a, b: b's travel between its two reads is the clock, and a was read somewhere in between."""
-        got, moved, t = await self.c.poses([b, a], in_turn=True); ok = [self.note(n, got[n], t) for n in (b, a)] == ["belt", "belt"]
-        if ok and moved is not None:
-            self.travel.append((3, moved)); (ya, ea), (yb, eb) = ((got[n][0][1], score.extent(self.c.items[n], *got[n])) for n in (a, b)); g = (score.gap((ya - moved / 2, ea), (yb, eb)), moved / 2)
+        g, got, t = await self.c.gap(a, b); ok = [self.note(n, got[n], t) for n in (b, a)] == ["belt", "belt"]
+        if ok and g:
+            self.travel.append((3, g[2]))
             if (a, b) not in self.gaps or g[1] < self.gaps[a, b][1]:
-                self.gaps[a, b] = g
+                self.gaps[a, b] = g[:2]
 
     def eye_saw(self, t, slack=.25):
         """Did the reader's eye count an item, or was it blocked, about time t? None if it was not read around then."""

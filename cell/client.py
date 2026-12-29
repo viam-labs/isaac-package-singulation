@@ -10,7 +10,7 @@ from viam.components.generic import Generic
 from viam.components.sensor import Sensor
 from viam.robot.client import RobotClient
 
-from cell import items as I, layout as L, pool
+from cell import items as I, layout as L, pool, score
 
 
 def matrix(q):
@@ -73,6 +73,14 @@ class Station:
         Returns {name: pose}, that distance along the belt (None if the first item was not lying on a belt both times: then it tells nothing), and the simulated time in the middle.
         Commands sent together can be answered in any order; in_turn waits for each answer, so that the others are certain to lie between the two reads of the first."""
         a = self.now(); r = await (asyncio.gather(*[self.pose(n) for n in [*names, names[0]]]) if not in_turn else self.one_by_one([*names, names[0]])); moved = abs(r[-1][0][1] - r[0][0][1]) if all(place_of(self.items[names[0]], *q) == "belt" for q in (r[0], r[-1])) else None; return dict(zip(names, r)), moved, (a + self.now()) / 2
+
+    async def gap(self, a, b):
+        """Clear belt between a and the item b behind it, and how far off that can be: reads b, a, b in turn. None if they do not both ride the belt.
+        Each answer comes at least one simulation loop after the one before, so a was read at least a loop after the first read of b and a loop before the last."""
+        got, moved, t = await self.poses([b, a], in_turn=True)
+        if moved is None or place_of(self.items[a], *got[a]) != "belt":
+            return None, got, t
+        (ya, ea), (yb, eb) = ((got[n][0][1], score.extent(self.items[n], *got[n])) for n in (a, b)); return (score.gap((ya - moved / 2, ea), (yb, eb)), max(moved / 2 - L.BELT_V * L.LOOP, 0.) + .010, moved), got, t
 
     async def put(self, name, position, quat):
         await self.cmd(command="set_prop_pose", prop=name, position=[float(v) for v in position], orientation_wxyz=[float(v) for v in quat])

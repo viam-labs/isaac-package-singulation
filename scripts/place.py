@@ -54,7 +54,10 @@ async def main():
             todo = pair(a.case, *its, a.bound)
         else:
             todo = [on_belt(its[0], 1.35 if a.case == "past" else .10, label_down=a.case != "up")]
-        await asyncio.gather(*[c.put(m, *w) for m, w in zip(n, todo)]); next_t = max(next_t + every, t + .2); placed += [dict(item=m, t=round(t, 2), y=round(w[0][1], 3)) for m, w in zip(n, todo)]
+        await asyncio.gather(*[c.put(m, *w) for m, w in zip(n, todo)]); next_t = max(next_t + every, t + .2); real = {}
+        if a.case in PAIRS and a.case != "stacked":  # the two start to move a few loops apart, so their gap is not the one asked for: measure it once they ride
+            await asyncio.sleep(.35); g = (await c.gap(*n))[0]; real = dict(gap=[round(v, 3) for v in g[:2]]) if g else {}
+        placed += [dict(item=m, t=round(t, 2), y=round(w[0][1], 3), **real) for m, w in zip(n, todo)]
     if a.log:
         Path(a.log).write_text(json.dumps(dict(case=a.case, placed=placed)) + "\n")
     print("RESULT", json.dumps(dict(case=a.case, placed=len(placed), waited_for_items=dry, seconds=round(placed[-1]["t"] - placed[0]["t"], 1)))); await c.close()
