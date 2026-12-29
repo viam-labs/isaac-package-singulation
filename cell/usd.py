@@ -231,5 +231,5 @@ def dress(st, K):
     for x in (-4.5, -1.6, 1.2):
         for y in (-6., -2.4, 1.2, 4.8, 8.4):
             B("lamp_body", (x, y, 5.12), (.36, 1.30, .10), "dark"); B("lamp", (x, y, 5.065), (.30, 1.22, .01), "lamp"); l = UsdLux.RectLight.Define(st, f"/World/dress/light_{n[0]}")
-            l.CreateIntensityAttr(9000.); l.CreateWidthAttr(.30); l.CreateHeightAttr(1.22); l.CreateColorAttr(Gf.Vec3f(1., .97, .93)); l.AddTranslateOp().Set(Gf.Vec3d(x, y, 5.05))
-    d = UsdLux.DomeLight.Define(st, "/World/dress/fill"); d.CreateIntensityAttr(350.); d.CreateColorAttr(Gf.Vec3f(.93, .96, 1.))
+            l.CreateIntensityAttr(24000.); l.CreateWidthAttr(.30); l.CreateHeightAttr(1.22); l.CreateColorAttr(Gf.Vec3f(1., .97, .93)); l.AddTranslateOp().Set(Gf.Vec3d(x, y, 5.05))
+    d = UsdLux.DomeLight.Define(st, "/World/dress/fill"); d.CreateIntensityAttr(900.); d.CreateColorAttr(Gf.Vec3f(.93, .96, 1.))

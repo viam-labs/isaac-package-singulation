@@ -16,9 +16,9 @@ from cell import items as I, layout as L, score
 from cell.client import Station, place_of, turned
 
 CLEAR_S, BURST, BURST_GAP_S, MAX_PILE = 2., 4, .35, 14   # the chute's eye must be clear this long; then up to BURST items; never more than MAX_PILE in chute and on table
-RELEASE_S, RELEASE_H, LOW_S = 1.10, .10, .15             # items start this far up the slope and above it; LOW_S while the table is nearly empty, or a single fast item would run onto the belt
+RELEASE_S, RELEASE_H, LOW_S = .40, .05, .15              # items start this far up the slope and above it (from .45 m and higher many slide across the empty table onto the belt); LOW_S while the table is nearly empty, or a single fast item would run onto the belt
 FEW = 3                                                  # "nearly empty": fewer items than this on the table
-TABLE_S, PILE_S, BELT_S, EYE_S, SYNC_S = 3., 4., 1.5, .7, 1.  # how often each item on the table, further up, the belts, the eyes and the clock are read
+TABLE_S, PILE_S, BELT_S, EYE_S, SYNC_S = 1.6, 4., 1.3, .7, 1.  # how often each item on the table, further up, the belts, the eyes and the clock are read
 PHASE_BOUND = .10                                        # error of a gap worked out from two different batches (clock error times belt speed)
 
 
@@ -28,7 +28,7 @@ class Line:
         self.where = {}; self.seen = {}; self.pose = {}   # active items: where they are, when last read, last pose
         self.riding = {}      # item -> dict: what is known of its ride on the belt
         self.done, self.n = [], collections.Counter(); self.gaps = {}  # (front, back) -> (gap, bound), the best measurement
-        self.clear_since = self.last_eye = self.last_belt = self.last_sync = self.last_pile = -9.; self.counts = []; self.burst = 0; self.next_drop = 0.; self.waiting = []; self.travel = []; self.low_blocked = None; self.stops = collections.Counter()
+        self.clear_since = self.last_eye = self.last_belt = self.last_sync = self.last_pile = -9.; self.counts = []; self.burst = 0; self.next_drop = 0.; self.waiting = []; self.travel = []; self.stops = collections.Counter()
 
     # ------------------------------------------------------------ reading
     def pile(self):
@@ -89,13 +89,13 @@ class Line:
         n, r = w["item"], w["ride"]
         if r is None or r["judged"] is None:  # not seen behind the reader: did anything cross since it was last seen elsewhere?
             before = r["before"] if r else w["before"]; since = [c for c in self.counts if c[0] >= before - EYE_S - .3]; could = not since or since[-1][1] > since[0][1] or any(c[2] for c in since)
-            return dict(item=n, end=w["end"], reasons=[], crossed=True, unjudged=True) if could and w["end"] != "floor" else dict(item=n, end=w["end"], reasons=[score.BYPASSED], crossed=False)
+            return dict(item=n, end=w["end"], reasons=[], crossed=True, unjudged=True) if could and w["end"] != "floor" else dict(item=n, end=w["end"], reasons=[score.BYPASSED], crossed=False, seen=dict(elsewhere=round(before, 2), on_belt=r is not None))
         j = r["judged"]
         if not last and any(self.seen[m] < j["at"] for m in self.pile()):
             return None
         early = j["cross"] < r["before"] - .15  # it was still seen elsewhere after the moment it should have crossed
         if early or self.eye_saw(j["cross"]) is False:
-            return dict(item=n, end=w["end"], reasons=[score.BYPASSED], crossed=False)
+            return dict(item=n, end=w["end"], reasons=[score.BYPASSED], crossed=False, seen=dict(elsewhere=round(r["before"], 2), would_have_crossed=round(j["cross"], 2), eye=[(round(a, 2), b, c) for a, b, c in self.counts if abs(a - j["cross"]) < 1.5]))
         out, undecided, G = list(j["reasons"]), False, []
         for m, q in [(m, q) for m, q in self.rides(n) if "phase" in q and abs(q["phase"] - r["phase"]) < .9]:
             front, back = ((n, r), (m, q)) if r["phase"] > q["phase"] else ((m, q), (n, r)); g = self.gaps.get((front[0], back[0])) or self.gap_by_clock(front[0], back[0]); v = score.close(*g); G.append([m, round(g[0], 3), round(g[1], 3)])
@@ -138,7 +138,7 @@ class Line:
     async def feed(self):
         t = self.c.now()
         if not self.burst:
-            if t - self.clear_since < CLEAR_S or self.blocked:
+            if self.blocked or t - self.clear_since < CLEAR_S and len(self.on_table()) >= FEW:
                 self.stops["eye"] += 1; return
             if len(self.pile()) >= self.max_pile:
                 self.stops["count"] += 1; return
@@ -148,15 +148,11 @@ class Line:
         if (mine := [n for n in self.pile()]) and len(self.on_table()) < FEW + 1:
             got, _, now = await self.c.poses(mine); [self.note(n, q, now) for n, q in got.items()]  # fresh poses before anything is put near the table
         low = len(self.on_table()) < FEW; s = LOW_S if low else RELEASE_S
-        if low and any(-.25 < L.up_slope(self.pose[n][0])[0] - LOW_S < .45 for n in self.pile()):  # the chute's foot is taken: wait for it to clear
-            self.next_drop = t + .7; self.low_blocked = self.low_blocked or t
-            if t - self.low_blocked < 6.:
-                return
-            s = RELEASE_S  # it does not clear: push from above
-        self.low_blocked = None; n = self.free.pop(0); it = self.c.items[n]; l, w, h = it["size"]; width = L.CHUTE_X[1] - L.CHUTE_X[0]
+        over = [h + max(self.c.items[n]["size"]) / 2 for n in self.pile() for u, h in [L.up_slope(self.pose[n][0])] if -.30 < u - s < .35]  # what lies there already: set the item down above it
+        n = self.free.pop(0); it = self.c.items[n]; l, w, h = it["size"]; width = L.CHUTE_X[1] - L.CHUTE_X[0]
         yaw = self.rng.uniform(-math.pi, math.pi) if l < .8 * width else self.rng.choice((-1, 1)) * math.pi / 2 + self.rng.uniform(-.3, .3); room = max(0., width / 2 - math.hypot(l, w) / 2)
-        p = L.on_chute(s, h / 2 + RELEASE_H, L.FOOT[0] + self.rng.uniform(-room, room)); q = turned(yaw, self.rng.random() < .5, L.SLOPE); await self.c.put(n, p, q)
-        t = self.c.now(); self.where[n], self.seen[n], self.pose[n] = "pile", t, (p, [[1, 0, 0], [0, 1, 0], [0, 0, 1]]); self.before[n] = t; self.n["fed"] += 1; self.burst = 0 if low else self.burst - 1; self.next_drop = t + (1.6 if low else BURST_GAP_S)
+        p = L.on_chute(s, h / 2 + RELEASE_H + min(max(over, default=0.), .30), L.FOOT[0] + self.rng.uniform(-room, room)); q = turned(yaw, self.rng.random() < .5, L.SLOPE); await self.c.put(n, p, q)
+        t = self.c.now(); self.where[n], self.seen[n], self.pose[n] = "pile", t, (p, [[1, 0, 0], [0, 1, 0], [0, 0, 1]]); self.before[n] = t; self.n["fed"] += 1; self.burst -= 1; self.next_drop = t + (1.2 if low else BURST_GAP_S)
 
     blocked = True
 
@@ -169,7 +165,7 @@ class Line:
             self.last_eye = t; a = self.c.now(); r, ch = await asyncio.gather(self.c.eye("reader-eye"), self.c.eye("chute-eye")); m = (a + self.c.now()) / 2; self.counts = [*self.counts[-60:], (m, int(r["count"]), bool(r["blocked"]))]; self.blocked = bool(ch["blocked"])
             if self.blocked:
                 self.clear_since = m
-        old = sorted([n for n in self.pile() if t - self.seen[n] > (TABLE_S if L.up_slope(self.pose[n][0])[0] < .08 else PILE_S)], key=lambda n: self.seen[n])[:4]
+        old = sorted([n for n in self.pile() if t - self.seen[n] > (TABLE_S if L.up_slope(self.pose[n][0])[0] < .08 else PILE_S)], key=lambda n: self.seen[n])[:6]
         if old:
             got, _, m = await self.c.poses(old); [self.note(n, q, m) for n, q in got.items()]
         if t - self.last_belt > BELT_S:

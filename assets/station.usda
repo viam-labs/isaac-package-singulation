@@ -3031,7 +3031,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-4.5, -6, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3067,7 +3067,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-4.5, -2.4, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3103,7 +3103,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-4.5, 1.2, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3139,7 +3139,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-4.5, 4.8, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3175,7 +3175,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-4.5, 8.4, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3211,7 +3211,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-1.6, -6, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3247,7 +3247,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-1.6, -2.4, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3283,7 +3283,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-1.6, 1.2, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3319,7 +3319,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-1.6, 4.8, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3355,7 +3355,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (-1.6, 8.4, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3391,7 +3391,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (1.2, -6, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3427,7 +3427,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (1.2, -2.4, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3463,7 +3463,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (1.2, 1.2, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3499,7 +3499,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (1.2, 4.8, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3535,7 +3535,7 @@ def Xform "World"
         {
             color3f inputs:color = (1, 0.97, 0.93)
             float inputs:height = 1.22
-            float inputs:intensity = 9000
+            float inputs:intensity = 24000
             float inputs:width = 0.3
             double3 xformOp:translate = (1.2, 8.4, 5.05)
             uniform token[] xformOpOrder = ["xformOp:translate"]
@@ -3544,7 +3544,7 @@ def Xform "World"
         def DomeLight "fill"
         {
             color3f inputs:color = (0.93, 0.96, 1)
-            float inputs:intensity = 350
+            float inputs:intensity = 900
         }
     }
 }
