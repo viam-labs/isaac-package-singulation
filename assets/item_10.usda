@@ -1,0 +1,162 @@
+#usda 1.0
+(
+    defaultPrim = "item"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "item" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
+    kind = "component"
+)
+{
+    point3f physics:centerOfMass = (0, 0, 0)
+    float3 physics:diagonalInertia = (0.000546876, 0.00084706873, 0.0012157448)
+    float physics:mass = 0.297
+    quatf physics:principalAxes = (1, 0, 0, 0)
+    float physxRigidBody:maxDepenetrationVelocity = 1
+    float physxRigidBody:sleepThreshold = 0
+    int physxRigidBody:solverPositionIterationCount = 8
+    int physxRigidBody:solverVelocityIterationCount = 1
+    float physxRigidBody:stabilizationThreshold = 0
+
+    def Material "phys" (
+        prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.23
+        float physics:restitution = 0
+        float physics:staticFriction = 0.253
+        token physxMaterial:frictionCombineMode = "average"
+    }
+
+    def Scope "looks"
+    {
+        def Material "skin"
+        {
+            token outputs:mdl:displacement.connect = </item/looks/skin/s.outputs:out>
+            token outputs:mdl:surface.connect = </item/looks/skin/s.outputs:out>
+            token outputs:mdl:volume.connect = </item/looks/skin/s.outputs:out>
+
+            def Shader "s"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                float inputs:bump_factor = 1
+                asset inputs:diffuse_texture = @./tex/card_albedo.png@ (
+                    colorSpace = "sRGB"
+                )
+                color3f inputs:diffuse_tint = (0.92, 0.9, 0.88)
+                float inputs:metallic_constant = 0
+                asset inputs:normalmap_texture = @./tex/card_normal.png@ (
+                    colorSpace = "raw"
+                )
+                float inputs:reflection_roughness_constant = 0.5
+                float inputs:reflection_roughness_texture_influence = 1
+                asset inputs:reflectionroughness_texture = @./tex/card_rough.png@ (
+                    colorSpace = "raw"
+                )
+                token outputs:out
+            }
+        }
+
+        def Material "label"
+        {
+            token outputs:mdl:displacement.connect = </item/looks/label/s.outputs:out>
+            token outputs:mdl:surface.connect = </item/looks/label/s.outputs:out>
+            token outputs:mdl:volume.connect = </item/looks/label/s.outputs:out>
+
+            def Shader "s"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                asset inputs:diffuse_texture = @./tex/label_10_albedo.png@ (
+                    colorSpace = "sRGB"
+                )
+                float inputs:metallic_constant = 0
+                float inputs:reflection_roughness_constant = 0.45
+                token outputs:out
+            }
+        }
+
+        def Material "tape"
+        {
+            token outputs:surface.connect = </item/looks/tape/s.outputs:surface>
+
+            def Shader "s"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5, 0.38, 0.22)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.22
+                token outputs:surface
+            }
+        }
+    }
+
+    def Mesh "body" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-0.0875, -0.068, -0.03), (0.0875, 0.068, 0.03)]
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [3, 2, 1, 0, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+        rel material:binding = </item/looks/skin>
+        rel material:binding:physics = </item/phys> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        normal3f[] normals = [(0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, -1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, -1, 0), (0, -1, 0), (0, -1, 0), (0, -1, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 0), (0, 1, -0), (0, 1, -0), (0, 1, -0), (0, 1, -0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)] (
+            interpolation = "faceVarying"
+        )
+        uniform token physics:approximation = "convexHull"
+        float physxCollision:contactOffset = 0.002
+        float physxCollision:restOffset = 0
+        point3f[] points = [(-0.0875, -0.068, -0.03), (0.0875, -0.068, -0.03), (0.0875, 0.068, -0.03), (-0.0875, 0.068, -0.03), (-0.0875, -0.068, 0.03), (0.0875, -0.068, 0.03), (0.0875, 0.068, 0.03), (-0.0875, 0.068, 0.03)]
+        texCoord2f[] primvars:st = [(3.4083333, 2.3266666), (3.9916666, 2.3266666), (3.9916666, 1.8733333), (3.4083333, 1.8733333), (3.4083333, 1.8733333), (3.9916666, 1.8733333), (3.9916666, 2.3266666), (3.4083333, 2.3266666), (3.4083333, 2), (3.9916666, 2), (3.9916666, 2.2), (3.4083333, 2.2), (3.4733334, 2), (3.9266667, 2), (3.9266667, 2.2), (3.4733334, 2.2), (3.9916666, 2), (3.4083333, 2), (3.4083333, 2.2), (3.9916666, 2.2), (3.9266667, 2), (3.4733334, 2), (3.4733334, 2.2), (3.9266667, 2.2)] (
+            interpolation = "faceVarying"
+        )
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "label" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-0.0806, -0.0382, 0.0303), (-0.0056, 0.0118, 0.0303)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </item/looks/label>
+        point3f[] points = [(-0.0806, -0.0382, 0.0303), (-0.0056, -0.0382, 0.0303), (-0.0056, 0.0118, 0.0303), (-0.0806, 0.0118, 0.0303)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "faceVarying"
+        )
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "tape" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-0.0875, -0.024, 0.03015), (0.0875, 0.024, 0.03015)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </item/looks/tape>
+        point3f[] points = [(-0.0875, -0.024, 0.03015), (0.0875, -0.024, 0.03015), (0.0875, 0.024, 0.03015), (-0.0875, 0.024, 0.03015)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Mesh "tape_under" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-0.0875, -0.024, -0.03015), (0.0875, 0.024, -0.03015)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </item/looks/tape>
+        point3f[] points = [(-0.0875, 0.024, -0.03015), (0.0875, 0.024, -0.03015), (0.0875, -0.024, -0.03015), (-0.0875, -0.024, -0.03015)]
+        uniform token subdivisionScheme = "none"
+    }
+}
+
