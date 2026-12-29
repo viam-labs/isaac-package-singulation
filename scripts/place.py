@@ -1,8 +1,8 @@
 """Set items on the belt by moving them there directly. This does not do the task: nothing takes hold of an item, it is simply put in its new place.
 It shows that the end state can be reached and that the score notices what is wrong. Run it beside scripts/line.py.
-usage: python scripts/place.py [--n 40] [--pitch 1.4] [--case good|up|stacked|edge|close|past|near-below|near-above|bin] [--every S] [--bound .05]
+usage: python scripts/place.py [--n 40] [--pitch 1.4] [--case good|up|stacked|close|past|near-below|near-above|bin] [--every S] [--bound .05]
 good: label down, one at a time, --pitch metres apart. bin: from the table straight into the bin, to keep items coming. The others are done wrong on purpose:
-up: label up; stacked: on top of another item; edge: label beside the belt; close: 50 mm apart; past: set down beyond the reader; near-below, near-above: gaps of 150 mm -+ (bound + 20 mm)."""
+up: label up; stacked: on top of another item; close: 50 mm apart; past: set down beyond the reader; near-below, near-above: gaps of 150 mm -+ (bound + 20 mm)."""
 import argparse
 import asyncio
 import json
@@ -35,7 +35,7 @@ def pair(case, a, b, bound):
 
 
 async def main():
-    a = argparse.ArgumentParser(); a.add_argument("--n", type=int, default=40); a.add_argument("--pitch", type=float, default=1.4); a.add_argument("--case", default="good", choices=("good", "up", "edge", "past", "bin", *PAIRS)); a.add_argument("--every", type=float, help="seconds between items; replaces --pitch"); a.add_argument("--bound", type=float, default=.05); a.add_argument("--log", help="write what was placed to this file"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--n", type=int, default=40); a.add_argument("--pitch", type=float, default=1.4); a.add_argument("--case", default="good", choices=("good", "up", "past", "bin", *PAIRS)); a.add_argument("--every", type=float, help="seconds between items; replaces --pitch"); a.add_argument("--bound", type=float, default=.05); a.add_argument("--log", help="write what was placed to this file"); a = a.parse_args()
     c = await Station.connect(); every = a.every or a.pitch / L.BELT_V * (2 if a.case in PAIRS else 1); placed = []; next_t = c.now(); need = 2 if a.case in PAIRS else 1; dry = 0; names, table = list(c.items), []
     while len(placed) < a.n:
         if c.now() < next_t:
@@ -52,8 +52,6 @@ async def main():
             if a.case == "stacked" and its[0]["size"][0] * its[0]["size"][1] < its[1]["size"][0] * its[1]["size"][1]:
                 its, n = its[::-1], n[::-1]  # the larger one below
             todo = pair(a.case, *its, a.bound)
-        elif a.case == "edge":  # pushed sideways until the label's outer edge is 15 mm beyond the belt's working width
-            q = turned(0., True); corners = score.shape(its[0], (0, 0, 0), matrix(q))[1]; todo = [on_belt(its[0], .10, x=L.BELT_X[1] + .015 - corners[:, 0].max(), z=.075)]
         else:
             todo = [on_belt(its[0], 1.35 if a.case == "past" else .10, label_down=a.case != "up")]
         await asyncio.gather(*[c.put(m, *w) for m, w in zip(n, todo)]); next_t = max(next_t + every, t + .2); placed += [dict(item=m, t=round(t, 2), y=round(w[0][1], 3)) for m, w in zip(n, todo)]

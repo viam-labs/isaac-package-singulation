@@ -15,10 +15,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cell import items as I, layout as L, score
 from cell.client import Station, place_of, turned
 
-CLEAR_S, BURST, BURST_GAP_S, MAX_PILE = 2., 4, .35, 14   # the chute's eye must be clear this long; then up to BURST items; never more than MAX_PILE in chute and on table
+CLEAR_S, BURST, BURST_GAP_S, MAX_PILE = 2., 4, .35, 10   # the chute's eye must be clear this long; then up to BURST items; never more than MAX_PILE in chute and on table
 RELEASE_S, RELEASE_H, LOW_S = .40, .05, .15              # items start this far up the slope and above it (from .45 m and higher many slide across the empty table onto the belt); LOW_S while the table is nearly empty, or a single fast item would run onto the belt
 FEW = 3                                                  # "nearly empty": fewer items than this on the table
-TABLE_S, PILE_S, BELT_S, EYE_S, SYNC_S = 1.6, 4., 1.3, .7, 1.  # how often each item on the table, further up, the belts, the eyes and the clock are read
+TABLE_S, PILE_S, BELT_S, EYE_S, SYNC_S = 3., 5., 1.3, .7, 1.  # how often each item on the table, further up, the belts, the eyes and the clock are read
 PHASE_BOUND = .10                                        # error of a gap worked out from two different batches (clock error times belt speed)
 
 
@@ -26,6 +26,7 @@ class Line:
     def __init__(self, c, rng, max_pile=MAX_PILE, log=print):
         self.c, self.rng, self.max_pile, self.log = c, rng, max_pile, log; self.free = list(c.items); rng.shuffle(self.free); self.before = {}  # before: when each item was last seen off the belts
         self.where = {}; self.seen = {}; self.pose = {}   # active items: where they are, when last read, last pose
+        self.unseen = []      # (item, last seen off the belts, found in the bin): items nobody saw on the belt
         self.riding = {}      # item -> dict: what is known of its ride on the belt
         self.done, self.n = [], collections.Counter(); self.gaps = {}  # (front, back) -> (gap, bound), the best measurement
         self.clear_since = self.last_eye = self.last_belt = self.last_sync = self.last_pile = -9.; self.counts = []; self.burst = 0; self.next_drop = 0.; self.waiting = []; self.travel = []; self.stops = collections.Counter()
@@ -42,6 +43,8 @@ class Line:
             r = self.riding[n]; e = r["extent"] = score.extent(it, p, R); r["last"] = (t, p[1]); r["phase"] = p[1] - L.BELT_V * t  # the phase stays the same while the item rides
             if r["judged"] is None and p[1] - e[1] > L.READER_Y:
                 r["judged"] = dict(reasons=score.lying(it, p, R), cross=t - (p[1] - L.READER_Y) / L.BELT_V, at=t)
+        if w == "bin" and old == "pile" and n not in self.riding:  # it rode past unseen: it may have been next to anything that crossed in that time
+            self.unseen.append((n, elsewhere, t))
         if w == "pile" and old == "belt":  # lifted off the belt again
             self.riding.pop(n, None)
         self.where[n], self.seen[n], self.pose[n] = w, t, (p, R)
@@ -72,7 +75,7 @@ class Line:
 
     async def measure(self, a, b):
         """The distance of two neighbours by reading b, a, b: b's travel between its two reads is the clock, and a was read somewhere in between."""
-        got, moved, t = await self.c.poses([b, a]); ok = [self.note(n, got[n], t) for n in (b, a)] == ["belt", "belt"]
+        got, moved, t = await self.c.poses([b, a], in_turn=True); ok = [self.note(n, got[n], t) for n in (b, a)] == ["belt", "belt"]
         if ok and moved is not None:
             self.travel.append((3, moved)); (ya, ea), (yb, eb) = ((got[n][0][1], score.extent(self.c.items[n], *got[n])) for n in (a, b)); g = (score.gap((ya - moved / 2, ea), (yb, eb)), moved / 2)
             if (a, b) not in self.gaps or g[1] < self.gaps[a, b][1]:
@@ -102,6 +105,7 @@ class Line:
             if v == score.TOO_CLOSE and v not in out:
                 out.append(v)
             undecided |= v == score.UNDECIDED
+        undecided |= any(m != n and before - .5 < j["cross"] < found for m, before, found in self.unseen)
         return dict(item=n, end=w["end"], reasons=out, crossed=True, undecided=undecided and score.TOO_CLOSE not in out, gaps=G, t=round(j["cross"], 2))
 
     def rides(self, n):
@@ -165,6 +169,9 @@ class Line:
             self.last_eye = t; a = self.c.now(); r, ch = await asyncio.gather(self.c.eye("reader-eye"), self.c.eye("chute-eye")); m = (a + self.c.now()) / 2; self.counts = [*self.counts[-60:], (m, int(r["count"]), bool(r["blocked"]))]; self.blocked = bool(ch["blocked"])
             if self.blocked:
                 self.clear_since = m
+            if len(self.counts) > 1 and self.counts[-1][1] > self.counts[-2][1]:  # something crossed: look at once who is missing from the pile
+                for n in self.pile():
+                    self.seen[n] = min(self.seen[n], m - PILE_S - 1. if self.seen[n] < m - .6 else self.seen[n])
         old = sorted([n for n in self.pile() if t - self.seen[n] > (TABLE_S if L.up_slope(self.pose[n][0])[0] < .08 else PILE_S)], key=lambda n: self.seen[n])[:6]
         if old:
             got, _, m = await self.c.poses(old); [self.note(n, q, m) for n, q in got.items()]

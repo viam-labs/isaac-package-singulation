@@ -65,10 +65,14 @@ class Station:
         """Middle of an item and its rotation matrix."""
         r = (await self.cmd(command="get_prop_pose", prop=name))["pose"]; return tuple(map(float, r["position"])), matrix(r["orientation_wxyz"])
 
-    async def poses(self, names):
+    async def one_by_one(self, names):
+        return [await self.pose(n) for n in names]
+
+    async def poses(self, names, in_turn=False):
         """Poses of several items asked for at once, the first one also at the end: how far it moved in between tells how far apart in time the reads can be.
-        Returns {name: pose}, that distance along the belt (None if the first item was not lying on a belt both times: then it tells nothing), and the simulated time in the middle."""
-        a = self.now(); r = await asyncio.gather(*[self.pose(n) for n in [*names, names[0]]]); moved = abs(r[-1][0][1] - r[0][0][1]) if all(place_of(self.items[names[0]], *q) == "belt" for q in (r[0], r[-1])) else None; return dict(zip(names, r)), moved, (a + self.now()) / 2
+        Returns {name: pose}, that distance along the belt (None if the first item was not lying on a belt both times: then it tells nothing), and the simulated time in the middle.
+        Commands sent together can be answered in any order; in_turn waits for each answer, so that the others are certain to lie between the two reads of the first."""
+        a = self.now(); r = await (asyncio.gather(*[self.pose(n) for n in [*names, names[0]]]) if not in_turn else self.one_by_one([*names, names[0]])); moved = abs(r[-1][0][1] - r[0][0][1]) if all(place_of(self.items[names[0]], *q) == "belt" for q in (r[0], r[-1])) else None; return dict(zip(names, r)), moved, (a + self.now()) / 2
 
     async def put(self, name, position, quat):
         await self.cmd(command="set_prop_pose", prop=name, position=[float(v) for v in position], orientation_wxyz=[float(v) for v in quat])
@@ -96,6 +100,8 @@ def place_of(it, p, R):
         return "bin"
     if z < .45 and y > -3.:
         return "floor"
+    if y >= b["y"][0] - .05:  # over the end of the belt, falling into the bin
+        return "belt"
     if y > L.TABLE_Y[1] and L.BELT_X[0] - .05 < x < L.BELT_X[1] + .05 and y < b["y"][0] and low < L.BELT_Z + .16:  # as high as the thickest item, for one that lies on another
         return "belt"
     return "pile"

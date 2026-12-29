@@ -39,8 +39,8 @@ class Fake(Station):
     async def pose(self, n):
         self.tick() if not self.shared else None; return tuple(self.p[n]), matrix(self.q[n])
 
-    async def poses(self, names):
-        self.tick() if self.shared else None; return await super().poses(names)
+    async def poses(self, names, **kw):
+        self.tick() if self.shared else None; return await super().poses(names, **kw)
 
     async def put(self, n, position, quat):
         self.tick(); self.p[n] = list(position); self.q[n] = quat

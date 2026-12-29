@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from cell import layout as L, score
+from cell.client import matrix as line_matrix
 from tests.fake import Fake, run
 
 
@@ -67,3 +68,12 @@ def test_the_script_leaves_the_pile_alone():
         while c.t < 60:
             await k.step(); c.move(.02)
     run(go()); assert k.n["fed"] >= line.MAX_PILE and len(k.pile()) <= line.MAX_PILE + line.BURST and k.n["left the pile"] == 0 and all(w is None for _, w in touched)
+
+
+def test_an_item_that_rode_past_unseen_makes_its_neighbour_undecided():
+    """a crosses in plain sight; b was in the pile before and is found in the bin after, never seen on the belt."""
+    c = Fake(); k = line.Line(c, random.Random(1), log=lambda *a, **b: None); a, b = list(c.items)[:2]; pose = lambda n, y: place.on_belt(c.items[n], y); from_q = lambda w: (w[0], line_matrix(w[1])); up = ((.445, -.35, L.TABLE_Z + .05), line_matrix(place.turned()))
+    for n in (a, b):
+        k.note(n, up, 1.)
+    k.note(a, from_q(pose(a, .30)), 1.6); k.note(a, from_q(pose(a, 1.20)), 2.8); in_bin = ((.445, 3.6, .40), up[1]); k.counts = [(1.5, 0, False), (2.2, 0, True), (3.5, 1, False)]
+    k.note(b, in_bin, 6.); k.note(a, in_bin, 6.); k.note(a, in_bin, 6.5); v = k.judge(k.waiting[0]); assert v["crossed"] and v["reasons"] == [] and v["undecided"]

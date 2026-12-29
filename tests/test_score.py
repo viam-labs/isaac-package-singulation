@@ -48,6 +48,7 @@ def test_close():
 def test_places():
     it = BOX; assert place_of(it, *lie(it)) == "belt" and place_of(it, (.45, -.3, L.TABLE_Z + .1), lie(it)[1]) == "pile" and place_of(it, (.45, 3.6, .4), lie(it)[1]) == "bin" and place_of(it, (-.3, .5, .1), lie(it)[1]) == "floor"
     assert place_of(it, (.45, .3, 1.3), lie(it)[1]) == "pile"  # in the air above the belt
+    assert place_of(it, (.45, 3.4, .74), lie(it)[1]) == "belt" and place_of(it, (.45, 3.5, L.BELT_Z - .015), lie(it)[1]) == "belt"  # tipping off its end into the bin
 
 
 def test_waiting_places_are_clear_of_each_other_and_touch_the_floor():
