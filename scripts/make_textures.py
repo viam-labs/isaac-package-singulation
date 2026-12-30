@@ -49,8 +49,8 @@ class Draw:
         h, w = 512, 512; br = self.noise(h, w, 60, .6); self.save("alu", np.full((h, w, 3), .74, np.float32) * (1 + br * .02)[..., None], .36 + br * .03, br, .05)
         h, w = 640, 2048; y = np.linspace(-1, 1, h)[:, None]; lane = np.exp(-(y / .6) ** 4); st = self.noise(h, w, 300, 1.2); s = self.scratches(h, w, 90, .15, 380); weave = (np.sin(np.arange(w)[None] * np.pi / 3) * np.sin(np.arange(h)[:, None] * np.pi / 3)).astype(np.float32)
         self.save("belt", np.asarray((.050, .053, .056), np.float32) * (1 + st * .12 + lane * .15 + s * .5 + self.noise(h, w, 60) * .12)[..., None], .62 - lane * .14 + s * .1, weave * .12 + self.noise(h, w, 1.4) * .3, .45)
-        self.plain("concrete", (.40, .395, .385), 1024, 60, .16, .62, .14, 3., .22)
-        self.plain("card", (.60, .435, .275), 512, 40, .07, .82, .05, 1.2, .3, 160); self.plain("kraft", (.70, .50, .30), 512, 30, .06, .75, .05, 6., .5, 120); self.plain("paper", (.88, .87, .84), 512, 40, .025, .7, .05, 1.5, .15, 60)
+        self.plain("concrete", (.40, .395, .385), 1024, 60, .10, .62, .14, 3., .22)
+        self.plain("card", (.62, .455, .295), 512, 40, .05, .82, .05, 1.2, .05, 160); self.plain("kraft", (.70, .50, .30), 512, 30, .05, .75, .05, 6., .18, 120); self.plain("paper", (.88, .87, .84), 512, 40, .025, .7, .05, 1.5, .15, 60)
         h = w = 1024; f = self.noise(h, w, 45) + self.noise(h, w, 18) * .5; crease = -np.abs(self.noise(h, w, 34)) * 2 - np.abs(self.noise(h, w, 60))  # film: soft waves and a few sharp creases
         self.save("poly", np.full((h, w, 3), .86, np.float32) * (1 + f * .03)[..., None], .32 + np.abs(f) * .06, f * 6. + crease * 5., .30)
         for k, it in enumerate(I.table()):

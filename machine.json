@@ -1,0 +1,623 @@
+{
+ "modules": [
+  {
+   "type": "registry",
+   "name": "isaac-sim",
+   "module_id": "viam-labs:isaac-sim",
+   "version": "0.0.8",
+   "first_run_timeout": "2h0m0s"
+  }
+ ],
+ "packages": [
+  {
+   "name": "package-singulation-assets",
+   "package": "5abeed3c-7781-4841-997c-21dacf8f9837/package-singulation-assets",
+   "type": "archive",
+   "version": "0.0.1"
+  }
+ ],
+ "components": [
+  {
+   "name": "sim-world",
+   "model": "viam-labs:isaac-sim:world",
+   "type": "generic",
+   "attributes": {
+    "headless": true,
+    "livestream": false,
+    "usd_stage": "${packages.archive.package-singulation-assets}/station.usda",
+    "physics_dt": 0.008333333333333333,
+    "rendering_dt": 0.06666666666666667,
+    "real_time": true,
+    "camera_idle_sec": 0.5,
+    "render_quality": "default",
+    "world_state_store": "",
+    "props": [
+     {
+      "type": "usd",
+      "name": "i00",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_00.usda",
+      "position": [
+       3.6,
+       -1.6,
+       0.018
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i01",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_01.usda",
+      "position": [
+       3.6,
+       -1.2,
+       0.0265
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i02",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_02.usda",
+      "position": [
+       3.6,
+       -0.8,
+       0.0455
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i03",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_03.usda",
+      "position": [
+       3.6,
+       -0.4,
+       0.008
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i04",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_04.usda",
+      "position": [
+       3.6,
+       0.0,
+       0.016
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i05",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_05.usda",
+      "position": [
+       3.6,
+       0.4,
+       0.0315
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i06",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_06.usda",
+      "position": [
+       3.6,
+       0.8,
+       0.0045
+      ],
+      "ccd": true
+     },
+     {
+      "type": "usd",
+      "name": "i07",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_07.usda",
+      "position": [
+       3.6,
+       1.2,
+       0.0475
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i08",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_08.usda",
+      "position": [
+       4.0,
+       -1.6,
+       0.0165
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i09",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_09.usda",
+      "position": [
+       4.0,
+       -1.2,
+       0.0665
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i10",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_10.usda",
+      "position": [
+       4.0,
+       -0.8,
+       0.0305
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i11",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_11.usda",
+      "position": [
+       4.0,
+       -0.4,
+       0.0505
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i12",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_12.usda",
+      "position": [
+       4.0,
+       0.0,
+       0.0285
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i13",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_13.usda",
+      "position": [
+       4.0,
+       0.4,
+       0.0045
+      ],
+      "ccd": true
+     },
+     {
+      "type": "usd",
+      "name": "i14",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_14.usda",
+      "position": [
+       4.0,
+       0.8,
+       0.0685
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i15",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_15.usda",
+      "position": [
+       4.0,
+       1.2,
+       0.0185
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i16",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_16.usda",
+      "position": [
+       4.4,
+       -1.6,
+       0.024
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i17",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_17.usda",
+      "position": [
+       4.4,
+       -1.2,
+       0.019
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i18",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_18.usda",
+      "position": [
+       4.4,
+       -0.8,
+       0.0095
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i19",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_19.usda",
+      "position": [
+       4.4,
+       -0.4,
+       0.0085
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i20",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_20.usda",
+      "position": [
+       4.4,
+       0.0,
+       0.021
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i21",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_21.usda",
+      "position": [
+       4.4,
+       0.4,
+       0.0225
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i22",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_22.usda",
+      "position": [
+       4.4,
+       0.8,
+       0.025
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i23",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_23.usda",
+      "position": [
+       4.4,
+       1.2,
+       0.0105
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i24",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_24.usda",
+      "position": [
+       4.8,
+       -1.6,
+       0.016
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i25",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_25.usda",
+      "position": [
+       4.8,
+       -1.2,
+       0.014
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i26",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_26.usda",
+      "position": [
+       4.8,
+       -0.8,
+       0.0455
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i27",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_27.usda",
+      "position": [
+       4.8,
+       -0.4,
+       0.0105
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i28",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_28.usda",
+      "position": [
+       4.8,
+       0.0,
+       0.0095
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i29",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_29.usda",
+      "position": [
+       4.8,
+       0.4,
+       0.034
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i30",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_30.usda",
+      "position": [
+       4.8,
+       0.8,
+       0.018
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i31",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_31.usda",
+      "position": [
+       4.8,
+       1.2,
+       0.018
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i32",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_32.usda",
+      "position": [
+       5.2,
+       -1.6,
+       0.0045
+      ],
+      "ccd": true
+     },
+     {
+      "type": "usd",
+      "name": "i33",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_33.usda",
+      "position": [
+       5.2,
+       -1.2,
+       0.011
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i34",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_34.usda",
+      "position": [
+       5.2,
+       -0.8,
+       0.065
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i35",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_35.usda",
+      "position": [
+       5.2,
+       -0.4,
+       0.0065
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i36",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_36.usda",
+      "position": [
+       5.2,
+       0.0,
+       0.0455
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i37",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_37.usda",
+      "position": [
+       5.2,
+       0.4,
+       0.018
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i38",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_38.usda",
+      "position": [
+       5.2,
+       0.8,
+       0.032
+      ]
+     },
+     {
+      "type": "usd",
+      "name": "i39",
+      "usd_path": "${packages.archive.package-singulation-assets}/item_39.usda",
+      "position": [
+       5.2,
+       1.2,
+       0.008
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "chute-eye",
+   "model": "viam-labs:isaac-sim:photo_eye",
+   "type": "sensor",
+   "frame": {
+    "parent": "world",
+    "translation": {
+     "x": 246.0,
+     "y": -1001.73,
+     "z": 975.46
+    },
+    "orientation": {
+     "type": "ov_degrees",
+     "value": {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "th": 0
+     }
+    }
+   },
+   "attributes": {
+    "world": "sim-world",
+    "range_m": 0.398
+   }
+  },
+  {
+   "name": "reader-eye",
+   "model": "viam-labs:isaac-sim:photo_eye",
+   "type": "sensor",
+   "frame": {
+    "parent": "world",
+    "translation": {
+     "x": 268.0,
+     "y": 810.0,
+     "z": 762.0
+    },
+    "orientation": {
+     "type": "ov_degrees",
+     "value": {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "th": 0
+     }
+    }
+   },
+   "attributes": {
+    "world": "sim-world",
+    "range_m": 0.37
+   }
+  },
+  {
+   "name": "pile-camera",
+   "model": "viam-labs:isaac-sim:camera",
+   "type": "camera",
+   "frame": {
+    "parent": "world",
+    "translation": {
+     "x": 445.0,
+     "y": -620.0,
+     "z": 2050.0
+    },
+    "orientation": {
+     "type": "quaternion",
+     "value": {
+      "w": 0,
+      "x": 0.7071067811865476,
+      "y": 0.7071067811865476,
+      "z": 0
+     }
+    }
+   },
+   "attributes": {
+    "world": "sim-world",
+    "width": 1920,
+    "height": 1200,
+    "fov_deg": 45.0
+   }
+  },
+  {
+   "name": "belt-camera",
+   "model": "viam-labs:isaac-sim:camera",
+   "type": "camera",
+   "frame": {
+    "parent": "world",
+    "translation": {
+     "x": 456.0,
+     "y": 320.0,
+     "z": 1900.0
+    },
+    "orientation": {
+     "type": "quaternion",
+     "value": {
+      "w": 0,
+      "x": 0.7071067811865476,
+      "y": 0.7071067811865476,
+      "z": 0
+     }
+    }
+   },
+   "attributes": {
+    "world": "sim-world",
+    "width": 1920,
+    "height": 1200,
+    "fov_deg": 60.0
+   }
+  },
+  {
+   "name": "overview-camera",
+   "model": "viam-labs:isaac-sim:camera",
+   "type": "camera",
+   "frame": {
+    "parent": "world",
+    "translation": {
+     "x": -1750.0,
+     "y": 2150.0,
+     "z": 2050.0
+    }
+   },
+   "attributes": {
+    "world": "sim-world",
+    "target": [
+     0.45,
+     0.25,
+     0.8
+    ],
+    "width": 1920,
+    "height": 1080,
+    "fov_deg": 58.0
+   }
+  },
+  {
+   "name": "close-camera",
+   "model": "viam-labs:isaac-sim:camera",
+   "type": "camera",
+   "frame": {
+    "parent": "world",
+    "translation": {
+     "x": -550.0,
+     "y": 420.0,
+     "z": 1550.0
+    }
+   },
+   "attributes": {
+    "world": "sim-world",
+    "target": [
+     0.45,
+     -0.5,
+     0.85
+    ],
+    "width": 1920,
+    "height": 1080,
+    "fov_deg": 50.0
+   }
+  },
+  {
+   "name": "reader-camera",
+   "model": "viam-labs:isaac-sim:camera",
+   "type": "camera",
+   "frame": {
+    "parent": "world",
+    "translation": {
+     "x": -350.0,
+     "y": 1550.0,
+     "z": 1250.0
+    }
+   },
+   "attributes": {
+    "world": "sim-world",
+    "target": [
+     0.45,
+     0.72,
+     0.74
+    ],
+    "width": 1920,
+    "height": 1080,
+    "fov_deg": 45.0
+   }
+  }
+ ],
+ "services": []
+}
