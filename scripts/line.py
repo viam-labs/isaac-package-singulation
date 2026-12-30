@@ -16,7 +16,7 @@ from cell import items as I, layout as L, score
 from cell.client import Station, place_of, turned
 
 CLEAR_S, BURST, BURST_GAP_S, MAX_PILE = 2., 4, .35, 10   # the chute's eye must be clear this long; then up to BURST items; never more than MAX_PILE in chute and on table
-RELEASE_S, RELEASE_H, LOW_S = .32, .04, .12              # items start this far up the slope and above it (from .45 m and higher many slide across the empty table onto the belt); LOW_S while the table is nearly empty, or a single fast item would run onto the belt
+RELEASE_S, RELEASE_H, LOW_S = .26, .03, .12              # items start this far up the slope and above it (from .45 m and higher many slide across the empty table onto the belt); LOW_S while the table is nearly empty, or a single fast item would run onto the belt
 FEW = 5                                                  # "nearly empty": fewer items than this on the table
 TABLE_S, PILE_S, BELT_S, EYE_S, SYNC_S = 3., 5., 1.3, .7, 1.  # how often each item on the table, further up, the belts, the eyes and the clock are read
 

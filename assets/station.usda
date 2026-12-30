@@ -484,7 +484,7 @@ def Xform "World"
         prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI", "PhysicsRigidBodyAPI", "PhysxSurfaceVelocityAPI"]
     )
     {
-        float3[] extent = [(0.262, -0.187, 0.698), (0.65, 0.8, 0.758)]
+        float3[] extent = [(0.24, -0.187, 0.698), (0.65, 0.8, 0.758)]
         int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
         int[] faceVertexIndices = [3, 2, 1, 0, 8, 9, 10, 11, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7, 4, 5, 9, 8, 5, 6, 10, 9, 6, 7, 11, 10, 7, 4, 8, 11]
         rel material:binding = </World/looks/belt>
@@ -498,7 +498,7 @@ def Xform "World"
         vector3f physxSurfaceVelocity:surfaceVelocity = (0, 0.75, 0)
         bool physxSurfaceVelocity:surfaceVelocityEnabled = 1
         bool physxSurfaceVelocity:surfaceVelocityLocalSpace = 0
-        point3f[] points = [(0.262, -0.179, 0.698), (0.65, -0.179, 0.698), (0.65, 0.792, 0.698), (0.262, 0.792, 0.698), (0.262, -0.187, 0.75), (0.65, -0.187, 0.75), (0.65, 0.8, 0.75), (0.262, 0.8, 0.75), (0.262, -0.179, 0.758), (0.65, -0.179, 0.758), (0.65, 0.792, 0.758), (0.262, 0.792, 0.758)]
+        point3f[] points = [(0.24, -0.179, 0.698), (0.65, -0.179, 0.698), (0.65, 0.792, 0.698), (0.24, 0.792, 0.698), (0.24, -0.187, 0.75), (0.65, -0.187, 0.75), (0.65, 0.8, 0.75), (0.24, 0.8, 0.75), (0.24, -0.179, 0.758), (0.65, -0.179, 0.758), (0.65, 0.792, 0.758), (0.24, 0.792, 0.758)]
         texCoord2f[] primvars:st = [(0.4168421, 0), (0.4168421, 1), (-0.09421053, 1), (-0.09421053, 0), (-0.09421053, 0), (-0.09421053, 1), (0.4168421, 1), (0.4168421, 0), (-0.09421053, 0), (-0.09421053, 1), (-0.09842105, 1), (-0.09842105, 0), (-0.09421053, 1), (0.4168421, 1), (0.42105263, 1), (-0.09842105, 1), (0.4168421, 1), (0.4168421, 0), (0.42105263, 0), (0.42105263, 1), (0.4168421, 0), (-0.09421053, 0), (-0.09842105, 0), (0.42105263, 0), (-0.09842105, 0), (-0.09842105, 1), (-0.09421053, 1), (-0.09421053, 0), (-0.09842105, 1), (0.42105263, 1), (0.4168421, 1), (-0.09421053, 1), (0.42105263, 1), (0.42105263, 0), (0.4168421, 0), (0.4168421, 1), (0.42105263, 0), (-0.09842105, 0), (-0.09421053, 0), (0.4168421, 0)] (
             interpolation = "faceVarying"
         )
@@ -521,7 +521,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.012, 0.987, 0.07)
-            double3 xformOp:translate = (0.254, 0.3065, 0.768)
+            double3 xformOp:translate = (0.23199999999999998, 0.3065, 0.768)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -557,7 +557,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.012, 2.48, 0.07)
-            double3 xformOp:translate = (0.254, 2.06, 0.768)
+            double3 xformOp:translate = (0.23199999999999998, 2.06, 0.768)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -584,7 +584,7 @@ def Xform "World"
         prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI", "PhysicsRigidBodyAPI", "PhysxSurfaceVelocityAPI"]
     )
     {
-        float3[] extent = [(0.262, 0.82, 0.698), (0.65, 3.3, 0.758)]
+        float3[] extent = [(0.24, 0.82, 0.698), (0.65, 3.3, 0.758)]
         int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
         int[] faceVertexIndices = [3, 2, 1, 0, 8, 9, 10, 11, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7, 4, 5, 9, 8, 5, 6, 10, 9, 6, 7, 11, 10, 7, 4, 8, 11]
         rel material:binding = </World/looks/belt>
@@ -598,7 +598,7 @@ def Xform "World"
         vector3f physxSurfaceVelocity:surfaceVelocity = (0, 0.75, 0)
         bool physxSurfaceVelocity:surfaceVelocityEnabled = 1
         bool physxSurfaceVelocity:surfaceVelocityLocalSpace = 0
-        point3f[] points = [(0.262, 0.828, 0.698), (0.65, 0.828, 0.698), (0.65, 3.292, 0.698), (0.262, 3.292, 0.698), (0.262, 0.82, 0.75), (0.65, 0.82, 0.75), (0.65, 3.3, 0.75), (0.262, 3.3, 0.75), (0.262, 0.828, 0.758), (0.65, 0.828, 0.758), (0.65, 3.292, 0.758), (0.262, 3.292, 0.758)]
+        point3f[] points = [(0.24, 0.828, 0.698), (0.65, 0.828, 0.698), (0.65, 3.292, 0.698), (0.24, 3.292, 0.698), (0.24, 0.82, 0.75), (0.65, 0.82, 0.75), (0.65, 3.3, 0.75), (0.24, 3.3, 0.75), (0.24, 0.828, 0.758), (0.65, 0.828, 0.758), (0.65, 3.292, 0.758), (0.24, 3.292, 0.758)]
         texCoord2f[] primvars:st = [(1.7326316, 0), (1.7326316, 1), (0.43578947, 1), (0.43578947, 0), (0.43578947, 0), (0.43578947, 1), (1.7326316, 1), (1.7326316, 0), (0.43578947, 0), (0.43578947, 1), (0.43157893, 1), (0.43157893, 0), (0.43578947, 1), (1.7326316, 1), (1.7368422, 1), (0.43157893, 1), (1.7326316, 1), (1.7326316, 0), (1.7368422, 0), (1.7368422, 1), (1.7326316, 0), (0.43578947, 0), (0.43157893, 0), (1.7368422, 0), (0.43157893, 0), (0.43157893, 1), (0.43578947, 1), (0.43578947, 0), (0.43157893, 1), (1.7368422, 1), (1.7326316, 1), (0.43578947, 1), (1.7368422, 1), (1.7368422, 0), (1.7326316, 0), (1.7326316, 1), (1.7368422, 0), (0.43157893, 0), (0.43578947, 0), (1.7326316, 0)] (
             interpolation = "faceVarying"
         )
@@ -995,7 +995,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.03, 0.987, 0.13)
-            double3 xformOp:translate = (0.254, 0.3065, 0.658)
+            double3 xformOp:translate = (0.23199999999999998, 0.3065, 0.658)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1008,7 +1008,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.045, 0.045, 0.6)
-            double3 xformOp:translate = (0.254, 0.05, 0.3)
+            double3 xformOp:translate = (0.23199999999999998, 0.05, 0.3)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1021,7 +1021,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.1, 0.1, 0.012)
-            double3 xformOp:translate = (0.254, 0.05, 0.006)
+            double3 xformOp:translate = (0.23199999999999998, 0.05, 0.006)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1034,7 +1034,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.045, 0.045, 0.6)
-            double3 xformOp:translate = (0.254, 0.62, 0.3)
+            double3 xformOp:translate = (0.23199999999999998, 0.62, 0.3)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1047,7 +1047,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.1, 0.1, 0.012)
-            double3 xformOp:translate = (0.254, 0.62, 0.006)
+            double3 xformOp:translate = (0.23199999999999998, 0.62, 0.006)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1124,8 +1124,8 @@ def Xform "World"
             rel material:binding = </World/looks/frame>
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.388, 0.035, 0.035)
-            double3 xformOp:translate = (0.456, 0.05, 0.25)
+            float3 xformOp:scale = (0.41, 0.035, 0.035)
+            double3 xformOp:translate = (0.445, 0.05, 0.25)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1137,8 +1137,8 @@ def Xform "World"
             rel material:binding = </World/looks/frame>
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.388, 0.035, 0.035)
-            double3 xformOp:translate = (0.456, 0.62, 0.25)
+            float3 xformOp:scale = (0.41, 0.035, 0.035)
+            double3 xformOp:translate = (0.445, 0.62, 0.25)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1147,11 +1147,11 @@ def Xform "World"
         )
         {
             uniform token axis = "X"
-            float3[] extent = [(-0.194, -0.035, -0.035), (0.194, 0.035, 0.035)]
-            double height = 0.388
+            float3[] extent = [(-0.205, -0.035, -0.035), (0.205, 0.035, 0.035)]
+            double height = 0.41000000000000003
             rel material:binding = </World/looks/alu>
             double radius = 0.035
-            double3 xformOp:translate = (0.456, -0.14200000000000002, 0.658)
+            double3 xformOp:translate = (0.445, -0.14200000000000002, 0.658)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -1160,11 +1160,11 @@ def Xform "World"
         )
         {
             uniform token axis = "X"
-            float3[] extent = [(-0.194, -0.035, -0.035), (0.194, 0.035, 0.035)]
-            double height = 0.388
+            float3[] extent = [(-0.205, -0.035, -0.035), (0.205, 0.035, 0.035)]
+            double height = 0.41000000000000003
             rel material:binding = </World/looks/alu>
             double radius = 0.035
-            double3 xformOp:translate = (0.456, 0.755, 0.658)
+            double3 xformOp:translate = (0.445, 0.755, 0.658)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -1176,8 +1176,8 @@ def Xform "World"
             rel material:binding = </World/looks/dark>
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.378, 0.887, 0.006)
-            double3 xformOp:translate = (0.456, 0.3065, 0.633)
+            float3 xformOp:scale = (0.4, 0.887, 0.006)
+            double3 xformOp:translate = (0.445, 0.3065, 0.633)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1203,7 +1203,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.03, 2.48, 0.13)
-            double3 xformOp:translate = (0.254, 2.06, 0.658)
+            double3 xformOp:translate = (0.23199999999999998, 2.06, 0.658)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1216,7 +1216,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.045, 0.045, 0.6)
-            double3 xformOp:translate = (0.254, 1.05, 0.3)
+            double3 xformOp:translate = (0.23199999999999998, 1.05, 0.3)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1229,7 +1229,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.1, 0.1, 0.012)
-            double3 xformOp:translate = (0.254, 1.05, 0.006)
+            double3 xformOp:translate = (0.23199999999999998, 1.05, 0.006)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1242,7 +1242,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.045, 0.045, 0.6)
-            double3 xformOp:translate = (0.254, 1.75, 0.3)
+            double3 xformOp:translate = (0.23199999999999998, 1.75, 0.3)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1255,7 +1255,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.1, 0.1, 0.012)
-            double3 xformOp:translate = (0.254, 1.75, 0.006)
+            double3 xformOp:translate = (0.23199999999999998, 1.75, 0.006)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1268,7 +1268,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.045, 0.045, 0.6)
-            double3 xformOp:translate = (0.254, 2.45, 0.3)
+            double3 xformOp:translate = (0.23199999999999998, 2.45, 0.3)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1281,7 +1281,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.1, 0.1, 0.012)
-            double3 xformOp:translate = (0.254, 2.45, 0.006)
+            double3 xformOp:translate = (0.23199999999999998, 2.45, 0.006)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1294,7 +1294,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.045, 0.045, 0.6)
-            double3 xformOp:translate = (0.254, 3.15, 0.3)
+            double3 xformOp:translate = (0.23199999999999998, 3.15, 0.3)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1307,7 +1307,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.1, 0.1, 0.012)
-            double3 xformOp:translate = (0.254, 3.15, 0.006)
+            double3 xformOp:translate = (0.23199999999999998, 3.15, 0.006)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1436,8 +1436,8 @@ def Xform "World"
             rel material:binding = </World/looks/frame>
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.388, 0.035, 0.035)
-            double3 xformOp:translate = (0.456, 1.05, 0.25)
+            float3 xformOp:scale = (0.41, 0.035, 0.035)
+            double3 xformOp:translate = (0.445, 1.05, 0.25)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1449,8 +1449,8 @@ def Xform "World"
             rel material:binding = </World/looks/frame>
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.388, 0.035, 0.035)
-            double3 xformOp:translate = (0.456, 1.75, 0.25)
+            float3 xformOp:scale = (0.41, 0.035, 0.035)
+            double3 xformOp:translate = (0.445, 1.75, 0.25)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1462,8 +1462,8 @@ def Xform "World"
             rel material:binding = </World/looks/frame>
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.388, 0.035, 0.035)
-            double3 xformOp:translate = (0.456, 2.45, 0.25)
+            float3 xformOp:scale = (0.41, 0.035, 0.035)
+            double3 xformOp:translate = (0.445, 2.45, 0.25)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1475,8 +1475,8 @@ def Xform "World"
             rel material:binding = </World/looks/frame>
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.388, 0.035, 0.035)
-            double3 xformOp:translate = (0.456, 3.15, 0.25)
+            float3 xformOp:scale = (0.41, 0.035, 0.035)
+            double3 xformOp:translate = (0.445, 3.15, 0.25)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1485,11 +1485,11 @@ def Xform "World"
         )
         {
             uniform token axis = "X"
-            float3[] extent = [(-0.194, -0.035, -0.035), (0.194, 0.035, 0.035)]
-            double height = 0.388
+            float3[] extent = [(-0.205, -0.035, -0.035), (0.205, 0.035, 0.035)]
+            double height = 0.41000000000000003
             rel material:binding = </World/looks/alu>
             double radius = 0.035
-            double3 xformOp:translate = (0.456, 0.8650000000000001, 0.658)
+            double3 xformOp:translate = (0.445, 0.8650000000000001, 0.658)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -1498,11 +1498,11 @@ def Xform "World"
         )
         {
             uniform token axis = "X"
-            float3[] extent = [(-0.194, -0.035, -0.035), (0.194, 0.035, 0.035)]
-            double height = 0.388
+            float3[] extent = [(-0.205, -0.035, -0.035), (0.205, 0.035, 0.035)]
+            double height = 0.41000000000000003
             rel material:binding = </World/looks/alu>
             double radius = 0.035
-            double3 xformOp:translate = (0.456, 3.255, 0.658)
+            double3 xformOp:translate = (0.445, 3.255, 0.658)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -1514,8 +1514,8 @@ def Xform "World"
             rel material:binding = </World/looks/dark>
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.378, 2.38, 0.006)
-            double3 xformOp:translate = (0.456, 2.06, 0.633)
+            float3 xformOp:scale = (0.4, 2.38, 0.006)
+            double3 xformOp:translate = (0.445, 2.06, 0.633)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1541,7 +1541,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.46, 0.24, 0.22)
-            double3 xformOp:translate = (0.456, 0.81, 0.36)
+            double3 xformOp:translate = (0.445, 0.81, 0.36)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1554,7 +1554,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.38, 0.03, 0.006)
-            double3 xformOp:translate = (0.456, 0.81, 0.472)
+            double3 xformOp:translate = (0.445, 0.81, 0.472)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1567,7 +1567,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.2, 0.16, 0.25)
-            double3 xformOp:translate = (0.456, 0.81, 0.12)
+            double3 xformOp:translate = (0.445, 0.81, 0.12)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1580,7 +1580,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.03, 0.03, 0.04)
-            double3 xformOp:translate = (0.232, 0.81, 0.8180000000000001)
+            double3 xformOp:translate = (0.21, 0.81, 0.8180000000000001)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -1593,7 +1593,7 @@ def Xform "World"
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
             float3 xformOp:scale = (0.012, 0.012, 0.006)
-            double3 xformOp:translate = (0.232, 0.81, 0.841)
+            double3 xformOp:translate = (0.21, 0.81, 0.841)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 

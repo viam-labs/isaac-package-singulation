@@ -8,7 +8,7 @@ config and the scripts that feed and score the station. It does not hold a progr
 Mailers and cartons (40 kinds) come down a chute and pile up on a table. Put them on the belt behind the table one at a time, label down. An item is
 judged when it crosses the reader line at y = 0.81 m. It is singulated when its label faces down (within 30 degrees), it lies on the belt itself (lowest
 point within 4 mm), its whole label is over the belt, and there is at least 150 mm of clear belt before and behind it. The rule is `cell/score.py`;
-`scripts/line.py` applies it. Score of a run: items singulated out of items that left the pile.
+`scripts/line.py` applies it. Score of a run (`share`): items singulated out of items that left the pile, leaving out those the script could not judge.
 
 Dimensions are in `cell/layout.py`: x runs into the station, y along the belt, z up, the origin on the floor at the open side of the table.
 
@@ -36,21 +36,22 @@ Use the Viam MCP tools if you have them (`list_machines`, `create_machine`, `sta
 
    It prints an `export VIAM_ADDRESS=...` line; run that line. The machine must be able to read the scene package that `machine.json` names. If the package
    is private to another organization, build and upload your own copy instead ("Change the scene" in `README.md`) and set that config with `--config machine.mine.json`.
-5. **Start the simulation** and wait. `read_simulation` goes from `provisioning` to `started`.
+5. **Start the simulation** and wait. `read_simulation` goes from `provisioning` to `started`; that and the components together took one to three minutes in our tests.
 6. **Check the resources.** `read_machine_status` must list all of these as `ready`: `sim-world`, `reader-eye`, `chute-eye`, `pile-camera`, `belt-camera`,
    `overview-camera`, `close-camera`, `reader-camera`. If `read_machine_logs` shows `StreamTerminatedError`, or resources stay unready after five minutes,
    stop the simulation and start it again.
 7. **Check the world answers:** `run_docommand` on `sim-world` with `{"command": "status"}` returns `"playing": true` and a `real_time_factor` close to 1.
-8. **Look at it:** `.venv/bin/python scripts/stills.py out/stills --all` saves one picture from each camera.
+8. **Look at it:** `.venv/bin/python scripts/stills.py out/stills --all` saves one picture from each camera. The station is still empty then: items come only while `scripts/line.py` runs.
 9. **Run the station** for two minutes. In a second shell with the same exports, let the helper put items on the belt correctly:
 
    ```sh
-   .venv/bin/python scripts/line.py --minutes 2 > out_line.log 2>&1 &
+   mkdir -p out
+   .venv/bin/python scripts/line.py --minutes 2 > out/line.log 2>&1 &
    sleep 12; .venv/bin/python scripts/place.py --case good --n 30
    ```
 
    Expect an `ITEM` line for each item with `"reasons": []`, and a `RESULT` line whose `share` is close to 1 and whose `eye_count` matches `crossed`
-   (it can be one or two higher: items that had crossed but were still on the belt).
+   (a few items may be reported as `"unjudged"` or `"undecided"`: the script did not read them in time, or not precisely enough; `eye_count` can be one or two higher: items that had crossed but were still on the belt).
 10. **Stop the simulation** when the work is done, and check with `read_simulation` that it stopped. It is billed by the minute.
 
 ## Things that will trip you up

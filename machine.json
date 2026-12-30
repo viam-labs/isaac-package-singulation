@@ -13,7 +13,7 @@
    "name": "package-singulation-assets",
    "package": "5abeed3c-7781-4841-997c-21dacf8f9837/package-singulation-assets",
    "type": "archive",
-   "version": "0.0.1"
+   "version": "0.0.3"
   }
  ],
  "components": [
@@ -471,7 +471,7 @@
    "frame": {
     "parent": "world",
     "translation": {
-     "x": 268.0,
+     "x": 246.0,
      "y": 810.0,
      "z": 762.0
     },
@@ -487,7 +487,7 @@
    },
    "attributes": {
     "world": "sim-world",
-    "range_m": 0.37
+    "range_m": 0.392
    }
   },
   {
@@ -525,7 +525,7 @@
    "frame": {
     "parent": "world",
     "translation": {
-     "x": 456.0,
+     "x": 445.0,
      "y": 320.0,
      "z": 1900.0
     },

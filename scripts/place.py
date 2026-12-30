@@ -36,7 +36,7 @@ def pair(case, a, b, bound):
 
 async def main():
     a = argparse.ArgumentParser(); a.add_argument("--n", type=int, default=40); a.add_argument("--pitch", type=float, default=1.4); a.add_argument("--case", default="good", choices=("good", "up", "past", "bin", *PAIRS)); a.add_argument("--every", type=float, help="seconds between items; replaces --pitch"); a.add_argument("--bound", type=float, default=.05); a.add_argument("--log", help="write what was placed to this file"); a = a.parse_args()
-    c = await Station.connect(); every = a.every or a.pitch / L.BELT_V * (2 if a.case in PAIRS else 1); placed = []; next_t = c.now(); need = 2 if a.case in PAIRS else 1; dry = 0; names, table = list(c.items), []
+    c = await Station.connect(); every = a.every or a.pitch / L.BELT_V * (2 if a.case in PAIRS else 1); placed = []; next_t = c.now(); need = 2 if a.case in PAIRS else 1; dry = 0; names, table = list(c.items), []; found = c.now()
     while len(placed) < a.n:
         if c.now() < next_t:
             await asyncio.sleep(.02); continue
@@ -44,8 +44,11 @@ async def main():
         names = [m for m in names if m not in look] + look; table = [m for m in look if place_of(c.items[m], *got[m]) == "pile" and got[m][0][1] < L.TABLE_Y[1]]
         ready = sorted([(-p[2], n) for n, (p, R) in got.items() if place_of(c.items[n], p, R) == "pile" and L.TABLE_Y[0] - .10 < p[1] < L.TABLE_Y[1] and p[2] < L.TABLE_Z + .35 and p[2] > L.TABLE_Z])  # on the table, the topmost first
         if len(ready) < need:
-            dry += 1; await asyncio.sleep(.3); continue
-        n = [m for _, m in ready[:need]]; table = [m for m in table if m not in n]; its = [c.items[m] for m in n]; t = c.now()
+            dry += 1; await asyncio.sleep(.3)
+            if c.now() - max(next_t, found) > 60.:
+                print("no items on the table for a minute: is scripts/line.py running?"); break
+            continue
+        found = c.now(); n = [m for _, m in ready[:need]]; table = [m for m in table if m not in n]; its = [c.items[m] for m in n]; t = c.now()
         if a.case == "bin":
             todo = [(( (L.BIN["x"][0] + L.BIN["x"][1]) / 2, sum(L.BIN["y"]) / 2, L.BIN["floor"] + .20), turned())]
         elif a.case in PAIRS:
@@ -60,7 +63,7 @@ async def main():
         placed += [dict(item=m, t=round(t, 2), y=round(w[0][1], 3), **real) for m, w in zip(n, todo)]
     if a.log:
         Path(a.log).write_text(json.dumps(dict(case=a.case, placed=placed)) + "\n")
-    print("RESULT", json.dumps(dict(case=a.case, placed=len(placed), waited_for_items=dry, seconds=round(placed[-1]["t"] - placed[0]["t"], 1)))); await c.close()
+    print("RESULT", json.dumps(dict(case=a.case, placed=len(placed), waited_for_items=dry, seconds=round(placed[-1]["t"] - placed[0]["t"], 1) if placed else 0))); await c.close()
 
 
 if __name__ == "__main__":

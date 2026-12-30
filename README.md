@@ -15,8 +15,8 @@ The repository holds the station and the task: the scene, the machine config, th
 |---|---|
 | Items | 40 different ones: 24 poly mailers, 10 cartons, 3 padded mailers, 3 flats. 143 to 341 mm long, 8 to 136 mm thick, 0.03 to 0.90 kg. Each has its own shipping label with a Code 128 barcode. They are rigid: a mailer does not bend |
 | Chute | 1.3 m long at 30 degrees, steel |
-| Table | 0.41 x 0.45 m, top at 0.76 m; a 20 cm back plate, a 5 cm lip on the open side |
-| Belts | two, one behind the other, 0.39 m wide, 0.75 m/s, with a 20 mm gap between them |
+| Table | 0.41 x 0.45 m, top at 0.76 m; a 23 cm back plate, an 8 cm lip on the open side |
+| Belts | two, one behind the other, 0.41 m wide, 0.75 m/s, with a 20 mm gap between them |
 | Reader | under the gap between the belts, at y = 0.81 m. It is a model only: it does not decode labels |
 | Photo-eyes | `reader-eye` across the gap counts items; `chute-eye` across the chute shows when items back up |
 | Cameras | `pile-camera` (straight down on table and chute) and `belt-camera` (straight down on the first belt), 1920 x 1200; `overview-camera`, `close-camera`, `reader-camera` for views, 1920 x 1080 |
@@ -61,7 +61,7 @@ Stop the simulation from the machine's page when you are done. It is billed by t
 
 `CLAUDE.md` has the same steps written for a Claude session.
 
-The belts run from the moment the simulation starts. Items arrive only while `scripts/line.py` runs: it sets each one on the chute, and gravity does the rest.
+The belts run from the moment the simulation starts. Items arrive only while `scripts/line.py` runs: it sets each one on the lower end of the chute, 0.12 to 0.26 m above the table's edge, and gravity does the rest.
 
 ### Seeing the end state
 
@@ -89,25 +89,29 @@ The rule is `cell/score.py`. `scripts/line.py` applies it. When it cannot tell, 
 
 ## Things to know before you write your program
 
-- **15 commands a second, in all.** The world component answers about one command per simulation loop, whoever sends it. `scripts/line.py` used 5 to 11 of them a second in our runs.
+- **15 commands a second, in all.** The world component answers about one command per simulation loop, whoever sends it. `scripts/line.py` used 3 to 11 of them a second in our runs.
 - **Poses are read one at a time and carry no time stamp.** The belt moves 50 mm between two reads.
 - **Pictures cost time.** A camera renders every frame while it is read and for half a second after.
 
 ## Measured in the sandbox
 
-Module `viam-labs:isaac-sim` 0.0.8, 2026-12-29. Details, and what was not repeated on the final scene, are in `docs/sandbox-test.md`.
+Module `viam-labs:isaac-sim` 0.0.8, 2026-12-29. Details are in `docs/sandbox-test.md`.
 
 | Check | Result |
 |---|---|
 | Every item once across both belts, one at a time | 40 of 40 crossed, `reader-eye` counted 40, 0.750 m/s |
-| Ten starts from an empty table, 8 items each | 0 of 80 ran onto the belt or the floor by themselves |
-| Three minutes of flow, items taken off the table | 83 fed, 0 onto the belt by themselves, 0 on the floor |
+| Twenty starts from an empty table, 8 items each | 4 of 160 left the table by themselves |
+| Three minutes of flow, items taken off the table | 88 fed, 1 onto the belt by itself, 0 on the floor |
+| One minute with nobody taking items | none left the table |
 | Real-time factor while feeding | 1.00 |
 
 ## Limits
 
 - Items are rigid. Real poly mailers bend, drape and wrinkle.
-- Friction comes from published values for each material on steel; it was not measured on real parcels.
+- Items do not slide down the whole chute. They appear near its lower end, a few centimetres above the chute or the pile, in view of the `pile-camera`. Let go from the top, every item slid across the empty table onto the belt.
+- Item sizes and the friction of each material on steel follow a published study [1]; friction on the belt differs from it (see `cell/usd.py`), and nothing was measured on our own parcels.
+- The mix of kinds is a guess.
+- Now and then an item runs onto the belt by itself, about 2 in 100 after a start from an empty table.
 - Cameras are ideal pinhole cameras: no lens distortion, noise or motion blur.
 - The belts run at a fixed speed and cannot be stopped while the simulation runs.
 - `scripts/line.py` keeps the pile at about 10 items. In a trial without that limit, items were pushed off the table; the `chute-eye` alone did not stop the feed early enough.
@@ -140,6 +144,10 @@ To run your copy, upload it to your own organization. This also writes a config 
 | `scripts/build_assets.py`, `make_textures.py`, `build_config.py`, `upload_assets.py` | rebuild the scene and the config |
 | `scripts/trials/` | the scripts behind `docs/sandbox-test.md` |
 | `tests/` | checks that need no simulator |
+
+## Source
+
+[1] M. Schadler, M. Schedler, M. Knödl, D. Prims, C. Landschützer, A. Katterfeld: Characteristics of "polybags" used for low-value consignments in the mail, courier, express and parcel industry. Logistics Journal, 2022. <https://logistics-journal.de/archiv/2022/5481>
 
 ## Licence
 

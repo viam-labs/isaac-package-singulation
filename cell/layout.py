@@ -4,7 +4,7 @@ import math
 TABLE_Z = .760                        # top of the table
 BELT_Z = .758                         # top of the belts: 2 mm lower, so that an item slid off the table does not catch
 TABLE_X, TABLE_Y = (.24, .65), (-.64, -.19)  # the belt starts where the table ends; deep enough that a pile does not hang over the belt and get dragged off
-BELT_X = (.262, .65)
+BELT_X = TABLE_X                      # as wide as the table, so that an item slid along either side meets no edge
 BELT_V = .75                          # m/s, along +y
 LOOP = 1 / 15                         # s, one simulation loop: the rendering step in the machine config
 READER_Y, GAP = .81, .020             # the reader looks up through the gap between the two belts
