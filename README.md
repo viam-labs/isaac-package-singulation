@@ -46,7 +46,7 @@ You need a Viam account, the [`viam` CLI](https://docs.viam.com/dev/tools/cli/) 
    ```
 
    Run the `export VIAM_ADDRESS=...` line that it prints.
-   **The scene package that `machine.json` names is private for now.** If your organization cannot read it, build and upload your own copy: see "Change the scene".
+   The scene package that `machine.json` names, `package-singulation-scene`, is public, so any organization can load it. To use a changed scene, see "Change the scene".
 3. Start the simulation from the machine's page. Starting took one to three minutes in our tests.
 4. Feed the station:
 

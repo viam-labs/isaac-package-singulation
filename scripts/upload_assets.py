@@ -1,5 +1,5 @@
 """Pack assets/ and upload it to your own organization as a Viam File (an archive package), then write a machine config that uses it.
-usage: python scripts/upload_assets.py --org-id ORG_ID --version 0.0.1 [--name package-singulation-assets] [--out machine.mine.json]
+usage: python scripts/upload_assets.py --org-id ORG_ID --version 0.0.1 [--name package-singulation-scene] [--out machine.mine.json]
 Needs the `viam` CLI, logged in. The archive carries no user or group names."""
 import argparse
 import gzip
@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ap = argparse.ArgumentParser(); ap.add_argument("--org-id", required=True); ap.add_argument("--version", required=True); ap.add_argument("--name", default="package-singulation-assets"); ap.add_argument("--out", default="machine.mine.json")
+ap = argparse.ArgumentParser(); ap.add_argument("--org-id", required=True); ap.add_argument("--version", required=True); ap.add_argument("--name", default="package-singulation-scene"); ap.add_argument("--out", default="machine.mine.json")
 ap.add_argument("--archive-only", help="write the archive to this path and stop (no upload)"); a = ap.parse_args()
 ALLOWED = {".usda", ".png"}
 

@@ -14,6 +14,9 @@ Module `viam-labs:isaac-sim` 0.0.8, physics at 120 Hz, rendering at 15 Hz, `real
 
 ## The scene as it is now (scene package 0.0.3)
 
+These tests ran on the private working package 0.0.3. The public package, `package-singulation-scene` 0.0.1, is the same archive:
+SHA-256 `0be8bc691967a839d1b0f0f2b1a368fc13cf67edc00813450ba643c6149ef892`.
+
 | Check | Script | Result |
 |---|---|---|
 | Every item once across both belts and the gap | `scripts/trials/belts.py` | 40 of 40 crossed, `reader-eye` counted 40, 0.750 m/s for every item, no turning |

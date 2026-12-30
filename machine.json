@@ -10,10 +10,10 @@
  ],
  "packages": [
   {
-   "name": "package-singulation-assets",
-   "package": "5abeed3c-7781-4841-997c-21dacf8f9837/package-singulation-assets",
+   "name": "package-singulation-scene",
+   "package": "5abeed3c-7781-4841-997c-21dacf8f9837/package-singulation-scene",
    "type": "archive",
-   "version": "0.0.3"
+   "version": "0.0.1"
   }
  ],
  "components": [
@@ -24,7 +24,7 @@
    "attributes": {
     "headless": true,
     "livestream": false,
-    "usd_stage": "${packages.archive.package-singulation-assets}/station.usda",
+    "usd_stage": "${packages.archive.package-singulation-scene}/station.usda",
     "physics_dt": 0.008333333333333333,
     "rendering_dt": 0.06666666666666667,
     "real_time": true,
@@ -35,7 +35,7 @@
      {
       "type": "usd",
       "name": "i00",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_00.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_00.usda",
       "position": [
        3.6,
        -1.6,
@@ -45,7 +45,7 @@
      {
       "type": "usd",
       "name": "i01",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_01.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_01.usda",
       "position": [
        3.6,
        -1.2,
@@ -55,7 +55,7 @@
      {
       "type": "usd",
       "name": "i02",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_02.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_02.usda",
       "position": [
        3.6,
        -0.8,
@@ -65,7 +65,7 @@
      {
       "type": "usd",
       "name": "i03",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_03.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_03.usda",
       "position": [
        3.6,
        -0.4,
@@ -75,7 +75,7 @@
      {
       "type": "usd",
       "name": "i04",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_04.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_04.usda",
       "position": [
        3.6,
        0.0,
@@ -85,7 +85,7 @@
      {
       "type": "usd",
       "name": "i05",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_05.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_05.usda",
       "position": [
        3.6,
        0.4,
@@ -95,7 +95,7 @@
      {
       "type": "usd",
       "name": "i06",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_06.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_06.usda",
       "position": [
        3.6,
        0.8,
@@ -106,7 +106,7 @@
      {
       "type": "usd",
       "name": "i07",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_07.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_07.usda",
       "position": [
        3.6,
        1.2,
@@ -116,7 +116,7 @@
      {
       "type": "usd",
       "name": "i08",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_08.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_08.usda",
       "position": [
        4.0,
        -1.6,
@@ -126,7 +126,7 @@
      {
       "type": "usd",
       "name": "i09",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_09.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_09.usda",
       "position": [
        4.0,
        -1.2,
@@ -136,7 +136,7 @@
      {
       "type": "usd",
       "name": "i10",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_10.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_10.usda",
       "position": [
        4.0,
        -0.8,
@@ -146,7 +146,7 @@
      {
       "type": "usd",
       "name": "i11",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_11.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_11.usda",
       "position": [
        4.0,
        -0.4,
@@ -156,7 +156,7 @@
      {
       "type": "usd",
       "name": "i12",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_12.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_12.usda",
       "position": [
        4.0,
        0.0,
@@ -166,7 +166,7 @@
      {
       "type": "usd",
       "name": "i13",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_13.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_13.usda",
       "position": [
        4.0,
        0.4,
@@ -177,7 +177,7 @@
      {
       "type": "usd",
       "name": "i14",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_14.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_14.usda",
       "position": [
        4.0,
        0.8,
@@ -187,7 +187,7 @@
      {
       "type": "usd",
       "name": "i15",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_15.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_15.usda",
       "position": [
        4.0,
        1.2,
@@ -197,7 +197,7 @@
      {
       "type": "usd",
       "name": "i16",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_16.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_16.usda",
       "position": [
        4.4,
        -1.6,
@@ -207,7 +207,7 @@
      {
       "type": "usd",
       "name": "i17",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_17.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_17.usda",
       "position": [
        4.4,
        -1.2,
@@ -217,7 +217,7 @@
      {
       "type": "usd",
       "name": "i18",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_18.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_18.usda",
       "position": [
        4.4,
        -0.8,
@@ -227,7 +227,7 @@
      {
       "type": "usd",
       "name": "i19",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_19.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_19.usda",
       "position": [
        4.4,
        -0.4,
@@ -237,7 +237,7 @@
      {
       "type": "usd",
       "name": "i20",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_20.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_20.usda",
       "position": [
        4.4,
        0.0,
@@ -247,7 +247,7 @@
      {
       "type": "usd",
       "name": "i21",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_21.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_21.usda",
       "position": [
        4.4,
        0.4,
@@ -257,7 +257,7 @@
      {
       "type": "usd",
       "name": "i22",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_22.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_22.usda",
       "position": [
        4.4,
        0.8,
@@ -267,7 +267,7 @@
      {
       "type": "usd",
       "name": "i23",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_23.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_23.usda",
       "position": [
        4.4,
        1.2,
@@ -277,7 +277,7 @@
      {
       "type": "usd",
       "name": "i24",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_24.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_24.usda",
       "position": [
        4.8,
        -1.6,
@@ -287,7 +287,7 @@
      {
       "type": "usd",
       "name": "i25",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_25.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_25.usda",
       "position": [
        4.8,
        -1.2,
@@ -297,7 +297,7 @@
      {
       "type": "usd",
       "name": "i26",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_26.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_26.usda",
       "position": [
        4.8,
        -0.8,
@@ -307,7 +307,7 @@
      {
       "type": "usd",
       "name": "i27",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_27.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_27.usda",
       "position": [
        4.8,
        -0.4,
@@ -317,7 +317,7 @@
      {
       "type": "usd",
       "name": "i28",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_28.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_28.usda",
       "position": [
        4.8,
        0.0,
@@ -327,7 +327,7 @@
      {
       "type": "usd",
       "name": "i29",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_29.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_29.usda",
       "position": [
        4.8,
        0.4,
@@ -337,7 +337,7 @@
      {
       "type": "usd",
       "name": "i30",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_30.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_30.usda",
       "position": [
        4.8,
        0.8,
@@ -347,7 +347,7 @@
      {
       "type": "usd",
       "name": "i31",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_31.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_31.usda",
       "position": [
        4.8,
        1.2,
@@ -357,7 +357,7 @@
      {
       "type": "usd",
       "name": "i32",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_32.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_32.usda",
       "position": [
        5.2,
        -1.6,
@@ -368,7 +368,7 @@
      {
       "type": "usd",
       "name": "i33",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_33.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_33.usda",
       "position": [
        5.2,
        -1.2,
@@ -378,7 +378,7 @@
      {
       "type": "usd",
       "name": "i34",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_34.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_34.usda",
       "position": [
        5.2,
        -0.8,
@@ -388,7 +388,7 @@
      {
       "type": "usd",
       "name": "i35",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_35.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_35.usda",
       "position": [
        5.2,
        -0.4,
@@ -398,7 +398,7 @@
      {
       "type": "usd",
       "name": "i36",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_36.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_36.usda",
       "position": [
        5.2,
        0.0,
@@ -408,7 +408,7 @@
      {
       "type": "usd",
       "name": "i37",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_37.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_37.usda",
       "position": [
        5.2,
        0.4,
@@ -418,7 +418,7 @@
      {
       "type": "usd",
       "name": "i38",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_38.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_38.usda",
       "position": [
        5.2,
        0.8,
@@ -428,7 +428,7 @@
      {
       "type": "usd",
       "name": "i39",
-      "usd_path": "${packages.archive.package-singulation-assets}/item_39.usda",
+      "usd_path": "${packages.archive.package-singulation-scene}/item_39.usda",
       "position": [
        5.2,
        1.2,
