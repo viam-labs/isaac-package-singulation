@@ -61,7 +61,7 @@ Stop the simulation from the machine's page when you are done. It is billed by t
 
 `CLAUDE.md` has the same steps written for a Claude session.
 
-The belts run from the moment the simulation starts. Items arrive only while `scripts/line.py` runs: it sets each one on the lower end of the chute, 0.12 to 0.26 m above the table's edge, and gravity does the rest.
+The belts run from the moment the simulation starts. Items arrive only while `scripts/line.py` runs: it sets each one on the lower end of the chute, 0.12 to 0.26 m up the slope from the table, and gravity does the rest.
 
 ### Seeing the end state
 
@@ -102,19 +102,20 @@ Module `viam-labs:isaac-sim` 0.0.8, 2026-12-29. Details are in `docs/sandbox-tes
 | Every item once across both belts, one at a time | 40 of 40 crossed, `reader-eye` counted 40, 0.750 m/s |
 | Twenty starts from an empty table, 8 items each | 4 of 160 left the table by themselves |
 | Three minutes of flow, items taken off the table | 88 fed, 1 onto the belt by itself, 0 on the floor |
-| One minute with nobody taking items | none left the table |
+| Five minutes with nobody taking items | none left the table |
+| Two minutes with 30 items set down correctly by `scripts/place.py` | 30 of 30 crossed, none failed, 3 not read in time; one other item fell to the floor |
 | Real-time factor while feeding | 1.00 |
 
 ## Limits
 
 - Items are rigid. Real poly mailers bend, drape and wrinkle.
-- Items do not slide down the whole chute. They appear near its lower end, a few centimetres above the chute or the pile, in view of the `pile-camera`. Let go from the top, every item slid across the empty table onto the belt.
-- Item sizes and the friction of each material on steel follow a published study [1]; friction on the belt differs from it (see `cell/usd.py`), and nothing was measured on our own parcels.
+- Items do not slide down the whole chute. They appear near its lower end, a few centimetres above the chute or the pile, in view of the `pile-camera`. Let go 1.1 m up the slope, most items slide across the empty table onto the belt (36 of 42).
+- The average size and mass of the items and the dynamic friction of each material on smooth steel follow a published study [1]. Its real mix has more very light items. Friction on the belt differs from it (see `cell/usd.py`), static friction is simply 1.1 times dynamic, and nothing was measured on our own parcels.
 - The mix of kinds is a guess.
-- Now and then an item runs onto the belt by itself, about 2 in 100 after a start from an empty table.
+- Now and then an item runs onto the belt by itself, about 2 in 100 after a start from an empty table. Falling to the floor is rarer: 1 item in all the runs above.
 - Cameras are ideal pinhole cameras: no lens distortion, noise or motion blur.
 - The belts run at a fixed speed and cannot be stopped while the simulation runs.
-- `scripts/line.py` keeps the pile at about 10 items. In a trial without that limit, items were pushed off the table; the `chute-eye` alone did not stop the feed early enough.
+- `scripts/line.py` keeps the pile at about 10 items. In a trial without that limit, on an earlier build with lower table sides, items were pushed off the table; the `chute-eye` alone did not stop the feed early enough.
 
 ## Change the scene
 

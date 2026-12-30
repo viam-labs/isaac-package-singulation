@@ -1,6 +1,6 @@
 """The items: 40 parcels, each with its own size and mass. Rigid bodies; origin in the middle, length along x, width along y, label on the +z face.
 
-Sizes and masses follow published figures for live small mail (Schadler et al. 2022, see README: mean 240 x 180 x 40 mm, 300 g), cut to 100-350 mm and 1 kg.
+Average size and mass follow published figures for live small mail (Schadler et al. 2022, see README: mean 240 x 180 x 40 mm, 300 g), cut to 100-350 mm and 1 kg.
 The mix of kinds is a guess from public videos of such stations. Real mailers bend; these do not."""
 import json
 import math

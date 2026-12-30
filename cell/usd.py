@@ -7,7 +7,7 @@ from pxr import Gf, Kind, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics, UsdShade
 
 from cell import items as I, layout as L
 
-# Friction. Two touching surfaces get the average of their values. Steel and items are chosen so that item on steel gives the published dynamic values
+# Friction. Two touching surfaces get the average of their values. Steel and items are chosen so that item on steel gives the published dynamic values for a smooth plate
 # (poly .29, card .22, kraft .19); the belt gives .46, .39 and .36 (published .39, .43, .54). Item on item is .17-.37.
 FRICTION = dict(steel=.21, belt=.55, wall=.15, floor=.6, poly=.37, card=.23, kraft=.17)
 TEX = "./tex/"

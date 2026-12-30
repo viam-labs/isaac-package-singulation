@@ -1,16 +1,16 @@
 # Sandbox test notes, 2026-12-29
 
-Module `viam-labs:isaac-sim` 0.0.8, physics at 120 Hz, rendering at 15 Hz, `real_time` on. Each start took about a minute. One other simulation may have been running in the same organization.
+Module `viam-labs:isaac-sim` 0.0.8, physics at 120 Hz, rendering at 15 Hz, `real_time` on. Starting took one to three minutes. One other simulation may have been running in the same organization.
 
 ## What the tests changed in the scene
 
 | Seen | Changed |
 |---|---|
-| Every item let go 1.10 m up the chute (8 of 8) ran across the empty table onto the belt | items start 0.12 m up the slope while fewer than 5 lie on the table, 0.26 m otherwise |
+| Every item let go 1.10 m up the chute (8 of 8) ran across the empty table, then 0.31 m deep, onto the belt | items start 0.12 m up the slope while fewer than 5 lie on the table, 0.26 m otherwise |
 | With 10 to 14 items, the pile hung over the belt and 3 of 15 were dragged off | table 0.31 m -> 0.45 m deep; feeding stops at about 10 items |
 | Items rolled off the table's sides (2 of 56 in one run) | back plate 75 mm -> 230 mm, lip on the open side 55 mm -> 80 mm |
 | Pictures far too dark | brighter lamps |
-| The end of the belt's side rail stood 22 mm inside the table's open side, in the way of items slid along it | belts 388 mm -> 410 mm wide, in line with the table |
+| The end of the belt's side rail stood 20 mm inside the table's open side, in the way of items slid along it | belts 388 mm -> 410 mm wide, in line with the table |
 
 ## The scene as it is now (scene package 0.0.3)
 
@@ -18,8 +18,10 @@ Module `viam-labs:isaac-sim` 0.0.8, physics at 120 Hz, rendering at 15 Hz, `real
 |---|---|---|
 | Every item once across both belts and the gap | `scripts/trials/belts.py` | 40 of 40 crossed, `reader-eye` counted 40, 0.750 m/s for every item, no turning |
 | Starts from an empty table, 8 items each | `scripts/trials/starts.py --n 10 --seed 81`, then `--seed 91` | 2 of 80 and 2 of 80 left the table by themselves |
-| Three minutes, items moved off the table one by one | `scripts/line.py --minutes 3 --seed 82` and `scripts/place.py --case bin --every 1.5` | 88 fed, 1 counted by the `reader-eye`, none on the floor |
-| One minute with nobody taking items | `scripts/line.py --minutes 1 --seed 83` | 12 fed, then feeding stopped; none left the table |
+| Three minutes, items moved off the table one by one | `scripts/line.py --minutes 3 --seed 82` and `scripts/place.py --case bin --n 400 --every 1.5`, stopped with it | 88 fed, 1 counted by the `reader-eye`, none on the floor |
+| Five minutes with nobody taking items | `scripts/line.py --minutes 5 --seed 102` | 10 fed, then feeding stopped; none left the table |
+| Two minutes with 30 items set down correctly | `scripts/line.py --minutes 2` and `scripts/place.py --case good --n 30` | 30 of 30 crossed, none failed: 27 singulated, 3 not read in time. A 31st item, a light carton, fell from the table to the floor by itself |
+| Set down wrong on purpose, 10 items each | `scripts/place.py --case up`, `stacked`, `close` | label up: 10 failed for it. Stacked: 8 failed, 2 too close to call. Close together: 8 failed, 2 too close to call. None passed |
 | Items sliding across the empty table onto the belt: along the open side, in the middle, along the back | `scripts/trials/slide.py --n 14` | 10, 13 and 13 of 14 got onto the belt. The others came to rest on the table; one of them, in the middle, lay across the joint to the belt |
 | Real-time factor in these runs | | 1.00 |
 
