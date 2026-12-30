@@ -399,8 +399,8 @@ def Xform "World"
             float physxCollision:restOffset = 0
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.012, 0.45, 0.115)
-            double3 xformOp:translate = (0.23399999999999999, -0.41500000000000004, 0.7575)
+            float3 xformOp:scale = (0.012, 0.45, 0.14)
+            double3 xformOp:translate = (0.23399999999999999, -0.41500000000000004, 0.77)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
 
@@ -417,8 +417,8 @@ def Xform "World"
             float physxCollision:restOffset = 0
             double size = 1
             quatf xformOp:orient = (1, 0, 0, 0)
-            float3 xformOp:scale = (0.012, 0.45, 0.135)
-            double3 xformOp:translate = (0.656, -0.41500000000000004, 0.7675)
+            float3 xformOp:scale = (0.012, 0.45, 0.29)
+            double3 xformOp:translate = (0.656, -0.41500000000000004, 0.845)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
     }

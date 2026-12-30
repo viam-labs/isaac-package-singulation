@@ -19,7 +19,7 @@ FOOT = (sum(CHUTE_X) / 2, TABLE_Y[0], TABLE_Z + .002)
 
 BIN = dict(x=(.16, .75), y=(3.34, 3.94), floor=.30, top=.66)  # inside of the bin under the end of the second belt
 
-CHUTE_EYE_S, READER_EYE_H, CHUTE_EYE_H = .50, .004, .004  # photo-eyes: distance up the slope; heights of the beams above belt and chute
+CHUTE_EYE_S, READER_EYE_H, CHUTE_EYE_H = .42, .004, .004  # photo-eyes: distance up the slope; heights of the beams above belt and chute
 
 
 def on_chute(s, h=0., x=None):

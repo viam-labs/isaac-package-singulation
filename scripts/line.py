@@ -17,7 +17,7 @@ from cell.client import Station, place_of, turned
 
 CLEAR_S, BURST, BURST_GAP_S, MAX_PILE = 2., 4, .35, 10   # the chute's eye must be clear this long; then up to BURST items; never more than MAX_PILE in chute and on table
 RELEASE_S, RELEASE_H, LOW_S = .32, .04, .12              # items start this far up the slope and above it (from .45 m and higher many slide across the empty table onto the belt); LOW_S while the table is nearly empty, or a single fast item would run onto the belt
-FEW = 3                                                  # "nearly empty": fewer items than this on the table
+FEW = 5                                                  # "nearly empty": fewer items than this on the table
 TABLE_S, PILE_S, BELT_S, EYE_S, SYNC_S = 3., 5., 1.3, .7, 1.  # how often each item on the table, further up, the belts, the eyes and the clock are read
 
 
@@ -159,10 +159,15 @@ class Line:
         p = L.on_chute(s, h / 2 + RELEASE_H + min(max(over, default=0.), .30), L.FOOT[0] + self.rng.uniform(-room, room)); q = turned(yaw, self.rng.random() < .5, L.SLOPE); await self.c.put(n, p, q)
         t = self.c.now(); self.where[n], self.seen[n], self.pose[n] = "pile", t, (p, [[1, 0, 0], [0, 1, 0], [0, 0, 1]]); self.before[n] = t; self.n["fed"] += 1; self.burst -= 1; self.next_drop = t + (1.2 if low else BURST_GAP_S)
 
-    blocked = True
+    blocked, crossed = True, False
 
     # ------------------------------------------------------------ one round
     async def step(self, feeding=True):
+        await asyncio.gather(self.watch_eyes(), self.watch_pile(), self.watch_belts())  # side by side: each waits for the simulator most of the time
+        if feeding:
+            await self.feed()
+
+    async def watch_eyes(self):
         t = self.c.now()
         if t - self.last_sync > SYNC_S:
             self.last_sync = t; await self.c.sync()
@@ -170,16 +175,19 @@ class Line:
             self.last_eye = t; a = self.c.now(); r, ch = await asyncio.gather(self.c.eye("reader-eye"), self.c.eye("chute-eye")); m = (a + self.c.now()) / 2; self.counts = [*self.counts[-60:], (m, int(r["count"]), bool(r["blocked"]))]; self.blocked = bool(ch["blocked"])
             if self.blocked:
                 self.clear_since = m
-            if len(self.counts) > 1 and self.counts[-1][1] > self.counts[-2][1]:  # something crossed: look at once who is missing from the pile
-                for n in self.pile():
-                    self.seen[n] = min(self.seen[n], m - PILE_S - 1. if self.seen[n] < m - .6 else self.seen[n])
-        old = sorted([n for n in self.pile() if t - self.seen[n] > (TABLE_S if L.up_slope(self.pose[n][0])[0] < .08 else PILE_S)], key=lambda n: self.seen[n])[:6]
-        if old:
-            got, _, m = await self.c.poses(old); [self.note(n, q, m) for n, q in got.items()]
+            self.crossed |= len(self.counts) > 1 and self.counts[-1][1] > self.counts[-2][1]
+
+    async def watch_pile(self):
+        t = self.c.now(); age = lambda n: t - self.seen[n]; due = [n for n in self.pile() if age(n) > (TABLE_S if L.up_slope(self.pose[n][0])[0] < .08 else PILE_S)]
+        if self.crossed:  # something crossed: look at once who is missing from the pile
+            self.crossed = False; due = [n for n in self.pile() if age(n) > .6]
+        if due := sorted(due, key=age, reverse=True)[:12]:
+            got, _, m = await self.c.poses(due); [self.note(n, q, m) for n, q in got.items() if n in self.where]
+
+    async def watch_belts(self):
+        t = self.c.now()
         if t - self.last_belt > BELT_S:
             self.last_belt = t; await self.read_belts(); await self.take_back()
-        if feeding:
-            await self.feed()
 
     async def end(self):
         """Judge what is still on the belts, once everything in the pile has been read again."""

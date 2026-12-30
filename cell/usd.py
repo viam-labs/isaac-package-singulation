@@ -150,7 +150,7 @@ def station_file(path):
     box(st, "/World/floor", (0, 0, -.10), (40, 40, .20), P["floor"], K["concrete"])
     (x0, x1), (y0, y1), xm = L.TABLE_X, L.TABLE_Y, sum(L.TABLE_X) / 2; w = x1 - x0; up = (0, math.sin(L.SLOPE), math.cos(L.SLOPE))
     box(st, "/World/table/top", (xm, (y0 + y1) / 2, L.TABLE_Z - T / 2), (w, y1 - y0, T), P["steel"], K["steel"])
-    for name, x, h in (("near", x0 - .006, .055), ("far", x1 + .006, .075)):
+    for name, x, h in (("near", x0 - .006, .080), ("far", x1 + .006, .230)):
         box(st, f"/World/table/lip_{name}", (x, (y0 + y1) / 2, L.TABLE_Z + h / 2 - .03), (.012, y1 - y0, h + .06), P["wall"], K["steel"])
     box(st, "/World/chute/bed", L.on_chute(L.CHUTE_LEN / 2, -T / 2), (w + .016, L.CHUTE_LEN, T), P["steel"], K["steel"], -L.SLOPE)
     s0 = L.CHUTE_MOUTH; ln = L.CHUTE_LEN - s0
