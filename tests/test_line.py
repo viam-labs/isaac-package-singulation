@@ -77,3 +77,8 @@ def test_an_item_that_rode_past_unseen_makes_its_neighbour_undecided():
         k.note(n, up, 1.)
     k.note(a, from_q(pose(a, .30)), 1.6); k.note(a, from_q(pose(a, 1.20)), 2.8); in_bin = ((.445, 3.6, .40), up[1]); k.counts = [(1.5, 0, False), (2.2, 0, True), (3.5, 1, False)]
     k.note(b, in_bin, 6.); k.note(a, in_bin, 6.); k.note(a, in_bin, 6.5); v = k.judge(k.waiting[0]); assert v["crossed"] and v["reasons"] == [] and v["undecided"]
+
+
+def test_a_stalled_reading_does_not_replace_a_good_one():
+    c = Fake(); k = line.Line(c, random.Random(1), log=lambda *a, **b: None); a = list(c.items)[0]; at = lambda y: (place.on_belt(c.items[a], y)[0], line_matrix(place.on_belt(c.items[a], y)[1]))
+    k.note(a, at(.30), 1.); good = k.riding[a]["phase"]; c.span = 2.; k.note(a, at(1.20), 1.2); assert k.riding[a]["phase"] == good

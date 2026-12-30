@@ -16,10 +16,9 @@ from cell import items as I, layout as L, score
 from cell.client import Station, place_of, turned
 
 CLEAR_S, BURST, BURST_GAP_S, MAX_PILE = 2., 4, .35, 10   # the chute's eye must be clear this long; then up to BURST items; never more than MAX_PILE in chute and on table
-RELEASE_S, RELEASE_H, LOW_S = .40, .05, .15              # items start this far up the slope and above it (from .45 m and higher many slide across the empty table onto the belt); LOW_S while the table is nearly empty, or a single fast item would run onto the belt
+RELEASE_S, RELEASE_H, LOW_S = .32, .04, .12              # items start this far up the slope and above it (from .45 m and higher many slide across the empty table onto the belt); LOW_S while the table is nearly empty, or a single fast item would run onto the belt
 FEW = 3                                                  # "nearly empty": fewer items than this on the table
 TABLE_S, PILE_S, BELT_S, EYE_S, SYNC_S = 3., 5., 1.3, .7, 1.  # how often each item on the table, further up, the belts, the eyes and the clock are read
-PHASE_BOUND = .10                                        # error of a gap worked out from two different batches (clock error times belt speed)
 
 
 class Line:
@@ -40,9 +39,11 @@ class Line:
         if w == "belt" and n not in self.riding:
             self.riding[n] = dict(before=elsewhere, judged=None); self.last_belt = -9.  # read it again together with its neighbours, at once
         if w == "belt":
-            r = self.riding[n]; e = r["extent"] = score.extent(it, p, R); r["last"] = (t, p[1]); r["phase"] = p[1] - L.BELT_V * t  # the phase stays the same while the item rides
+            r = self.riding[n]; e = r["extent"] = score.extent(it, p, R); r["last"] = (t, p[1]); off = L.BELT_V * self.c.span / 2 + .03  # how far off the place on the belt can be, from the time of the read
+            if off <= r.get("off", 9.):
+                r["phase"], r["off"] = p[1] - L.BELT_V * t, off  # the phase stays the same while the item rides: keep the surest reading
             if r["judged"] is None and p[1] - e[1] > L.READER_Y:
-                r["judged"] = dict(reasons=score.lying(it, p, R), cross=t - (p[1] - L.READER_Y) / L.BELT_V, at=t)
+                r["judged"] = dict(reasons=score.lying(it, p, R), at=t)
         if w == "bin" and old == "pile" and n not in self.riding:  # it rode past unseen: it may have been next to anything that crossed in that time
             self.unseen.append((n, elsewhere, t))
         if w == "pile" and old == "belt":  # lifted off the belt again
@@ -66,12 +67,12 @@ class Line:
             got, _, t = await self.c.poses(on[k:k + 8]); [self.note(n, q, t) for n, q in got.items()]
         on = sorted([n for n in on if self.where[n] == "belt" and self.pose[n][0][1] > L.BELT1_Y[0] + .10], key=lambda n: self.riding[n]["phase"])
         for b, a in zip(on, on[1:]):  # neighbours, from the rear to the front
-            if self.gap_by_clock(a, b)[0] < .45 and self.gaps.get((a, b), (0, 9.))[1] > .03:
+            if self.gap_by_clock(a, b)[0] < .45 + self.gap_by_clock(a, b)[1] and self.gaps.get((a, b), (0, 9.))[1] > .03:
                 await self.measure(a, b)
 
     def gap_by_clock(self, a, b):
         """Gap between a and the item b behind it from two separate reads."""
-        a, b = (dict(self.rides(None))[n] for n in (a, b)); return score.gap((a["phase"], a["extent"]), (b["phase"], b["extent"])), PHASE_BOUND
+        a, b = (dict(self.rides(None))[n] for n in (a, b)); return score.gap((a["phase"], a["extent"]), (b["phase"], b["extent"])), a["off"] + b["off"]
 
     async def measure(self, a, b):
         """The distance of two neighbours by reading b, a, b: b's travel between its two reads is the clock, and a was read somewhere in between."""
@@ -93,14 +94,14 @@ class Line:
         if r is None or r["judged"] is None:  # not seen behind the reader: did anything cross since it was last seen elsewhere?
             before = r["before"] if r else w["before"]; since = [c for c in self.counts if c[0] >= before - EYE_S - .3]; could = not since or since[-1][1] > since[0][1] or any(c[2] for c in since)
             return dict(item=n, end=w["end"], reasons=[], crossed=True, unjudged=True) if could and w["end"] != "floor" else dict(item=n, end=w["end"], reasons=[score.BYPASSED], crossed=False, seen=dict(elsewhere=round(before, 2), on_belt=r is not None))
-        j = r["judged"]
+        j = r["judged"]; j["cross"] = (L.READER_Y - r["phase"]) / L.BELT_V; slack = max(.25, r["off"] / L.BELT_V)
         if not last and any(self.seen[m] < j["at"] for m in self.pile()):
             return None
-        early = j["cross"] < r["before"] - .15  # it was still seen elsewhere after the moment it should have crossed
-        if early or self.eye_saw(j["cross"]) is False:
+        early = j["cross"] < r["before"] - .15 - slack  # it was still seen elsewhere after the moment it should have crossed
+        if early or self.eye_saw(j["cross"], slack) is False:
             return dict(item=n, end=w["end"], reasons=[score.BYPASSED], crossed=False, seen=dict(elsewhere=round(r["before"], 2), would_have_crossed=round(j["cross"], 2), eye=[(round(a, 2), b, c) for a, b, c in self.counts if abs(a - j["cross"]) < 1.5]))
         out, undecided, G = list(j["reasons"]), False, []
-        for m, q in [(m, q) for m, q in self.rides(n) if "phase" in q and abs(q["phase"] - r["phase"]) < .9]:
+        for m, q in [(m, q) for m, q in self.rides(n) if "phase" in q and abs(q["phase"] - r["phase"]) < .9 + q["off"] + r["off"]]:
             front, back = ((n, r), (m, q)) if r["phase"] > q["phase"] else ((m, q), (n, r)); g = self.gaps.get((front[0], back[0])) or self.gap_by_clock(front[0], back[0]); v = score.close(*g); G.append([m, round(g[0], 3), round(g[1], 3)])
             if v == score.TOO_CLOSE and v not in out:
                 out.append(v)

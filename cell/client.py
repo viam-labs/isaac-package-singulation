@@ -53,7 +53,9 @@ class Station:
 
     # simulated time: read now and then, carried forward by the wall clock in between
     async def sync(self):
-        a = time.monotonic(); s = await self.cmd(command="status"); w = (a + time.monotonic()) / 2; t = float(s["sim_time"])
+        a = time.monotonic(); s = await self.cmd(command="status"); b = time.monotonic(); w = (a + b) / 2; t = float(s["sim_time"])
+        if b - a > .4 and w - self._wall < 6.:  # a slow answer would set the clock wrong
+            return s
         if self._wall and w - self._wall > .5:
             self._rate = .7 * self._rate + .3 * (t - self._sim) / (w - self._wall)
         self._sim, self._wall = t, w; return s
@@ -65,6 +67,11 @@ class Station:
         """Middle of an item and its rotation matrix."""
         r = (await self.cmd(command="get_prop_pose", prop=name))["pose"]; return tuple(map(float, r["position"])), matrix(r["orientation_wxyz"])
 
+    span = 0.  # how long the last reads took: the time given for them is off by half of that at most
+
+    def _middle(self, a):
+        b = self.now(); self.span = b - a; return (a + b) / 2
+
     async def one_by_one(self, names):
         return [await self.pose(n) for n in names]
 
@@ -72,7 +79,7 @@ class Station:
         """Poses of several items asked for at once, the first one also at the end: how far it moved in between tells how far apart in time the reads can be.
         Returns {name: pose}, that distance along the belt (None if the first item was not lying on a belt both times: then it tells nothing), and the simulated time in the middle.
         Commands sent together can be answered in any order; in_turn waits for each answer, so that the others are certain to lie between the two reads of the first."""
-        a = self.now(); r = await (asyncio.gather(*[self.pose(n) for n in [*names, names[0]]]) if not in_turn else self.one_by_one([*names, names[0]])); moved = abs(r[-1][0][1] - r[0][0][1]) if all(place_of(self.items[names[0]], *q) == "belt" for q in (r[0], r[-1])) else None; return dict(zip(names, r)), moved, (a + self.now()) / 2
+        a = self.now(); r = await (asyncio.gather(*[self.pose(n) for n in [*names, names[0]]]) if not in_turn else self.one_by_one([*names, names[0]])); moved = abs(r[-1][0][1] - r[0][0][1]) if all(place_of(self.items[names[0]], *q) == "belt" for q in (r[0], r[-1])) else None; return dict(zip(names, r)), moved, self._middle(a)
 
     async def gap(self, a, b):
         """Clear belt between a and the item b behind it, and how far off that can be: reads b, a, b in turn. None if they do not both ride the belt.
