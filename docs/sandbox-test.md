@@ -32,7 +32,7 @@ Done once by a Claude session that had only this repository (scene package 0.0.1
 | Check | Result |
 |---|---|
 | Set down wrong on purpose, 10 of each | label up: 10 of 10 failed for it. Past the reader: 10 of 10. Stacked pairs: 10 of 10 failed. |
-| Pairs set down close together, real gap measured on its own | in 30 of 30 the verdict agreed with the measured gap within the stated error; 6 were "too close to call" |
+| Pairs set down close together, real gap measured on its own | 30 items: no verdict contradicted the measured gap. For 8 both were clear and agreed; for the others the measured gap was too near the limit to decide |
 | 90 seconds with the limit of 10 items switched off | 31 fed, 9 pushed off the table: the `chute-eye` alone is not enough |
 
 The rule "whole label over the belt" is checked in `tests/test_score.py` only: the side rails keep items on the belt.
